@@ -72,6 +72,7 @@ require_once __DIR__ . '/functions.php';
                         name="login"
                         type="text"
                         autocomplete="username"
+                        maxlength="254"
                         required
                     >
                 </div>
@@ -84,6 +85,7 @@ require_once __DIR__ . '/functions.php';
                         name="password"
                         type="password"
                         autocomplete="current-password"
+                        maxlength="128"
                         required
                     >
                 </div>
@@ -123,6 +125,7 @@ require_once __DIR__ . '/functions.php';
                         name="email"
                         type="email"
                         autocomplete="email"
+                        maxlength="254"
                         required
                     >
                 </div>
@@ -136,6 +139,7 @@ require_once __DIR__ . '/functions.php';
                         type="password"
                         autocomplete="new-password"
                         minlength="8"
+                        maxlength="128"
                         required
                     >
                     <span class="cm-auth-form__hint">Не менее 8 символов</span>
@@ -170,6 +174,7 @@ require_once __DIR__ . '/functions.php';
                         name="email"
                         type="email"
                         autocomplete="email"
+                        maxlength="254"
                         required
                     >
                 </div>

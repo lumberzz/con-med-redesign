@@ -541,6 +541,7 @@ require __DIR__ . '/includes/header.php';
                                         placeholder="Иванова Анна Сергеевна"
                                         required
                                         minlength="2"
+                                        maxlength="100"
                                         aria-describedby="cm-contact-name-error"
                                         data-cm-contact-field
                                     >
@@ -561,6 +562,7 @@ require __DIR__ . '/includes/header.php';
                                         list="cm-contact-specialties"
                                         required
                                         minlength="2"
+                                        maxlength="150"
                                         aria-describedby="cm-contact-specialty-error"
                                         data-cm-contact-field
                                     >
@@ -581,6 +583,7 @@ require __DIR__ . '/includes/header.php';
                                     inputmode="email"
                                     placeholder="name@example.ru"
                                     required
+                                    maxlength="254"
                                     aria-describedby="cm-contact-email-error"
                                     data-cm-contact-field
                                 >

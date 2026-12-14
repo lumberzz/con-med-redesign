@@ -66,7 +66,7 @@
 - **Токены:** цвета (`$cm-color-accent: #e30d40`, `$cm-color-nmo: #0f6b5c`, палитра обложек `$cm-color-cover-*`) — `src/scss/_variables.scss:32–53`; шрифты `PT Serif` / `Source Sans 3` — строки `69–70`; ритм 4 px — `108–120`; мера строки `68ch` — `130`; брейкпоинты — `176–183`.
 - **Миксины:** `cm-up` / `cm-down` (`_mixins.scss:8,18`), `cm-container` (`31`), `cm-serif` (`51`), `cm-reading` (`63`), `cm-meta` (`70`), `cm-hairline` (`80`), `cm-focus-ring` (`87`), `cm-transition` (`92`), `cm-truncate` (`102`).
 - **Применение в блоках:** например, `_cm-journal-card.scss` использует только токены и миксины — сетка `cover / main / issue` перестраивается через `@include cm-up(md)` и `@include cm-up(lg)` (строки 18, 28), обложки — 7 модификаторов `--burgundy…--plum` (строки 56–81), заголовок — `@include cm-serif($cm-font-size-xl)` (строка 166). В новых блоках — 0 «магических» hex-цветов.
-- **Сборка:** `sass src/scss/main.scss assets/css/main.css --style=compressed --source-map` (`package.json`); итог — 74,9 КБ минифицированного CSS на все страницы.
+- **Сборка:** `sass src/scss/main.scss assets/css/main.css --style=compressed --no-source-map` (`package.json`); итог — 74,9 КБ минифицированного CSS на все страницы (source map в продакшн-сборку не попадает).
 
 ### Bootstrap Grid / utilities
 

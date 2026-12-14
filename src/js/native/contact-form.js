@@ -17,21 +17,50 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_MESSAGE_LENGTH = 20;
 const MAX_MESSAGE_LENGTH = 1200;
+// Upper bounds mirrored from the `maxlength` attributes (defence-in-depth:
+// form.noValidate = true relies on these validators, not on the browser).
+const MAX_NAME_LENGTH = 100;
+const MAX_SPECIALTY_LENGTH = 150;
+const MAX_EMAIL_LENGTH = 254;
 
 const VALIDATORS = {
     topic(value) {
         return value.trim() !== '' ? '' : 'Выберите тему обращения.';
     },
     name(value) {
-        return value.trim().length >= 2 ? '' : 'Укажите фамилию, имя и отчество.';
+        const length = value.trim().length;
+
+        if (length < 2) {
+            return 'Укажите фамилию, имя и отчество.';
+        }
+
+        if (length > MAX_NAME_LENGTH) {
+            return `Сократите ФИО до ${MAX_NAME_LENGTH} символов.`;
+        }
+
+        return '';
     },
     specialty(value) {
-        return value.trim().length >= 2 ? '' : 'Укажите специальность или должность.';
+        const length = value.trim().length;
+
+        if (length < 2) {
+            return 'Укажите специальность или должность.';
+        }
+
+        if (length > MAX_SPECIALTY_LENGTH) {
+            return `Сократите название специальности до ${MAX_SPECIALTY_LENGTH} символов.`;
+        }
+
+        return '';
     },
     email(value) {
-        return EMAIL_PATTERN.test(value.trim())
-            ? ''
-            : 'Укажите корректный e-mail, например name@example.ru.';
+        const trimmed = value.trim();
+
+        if (trimmed.length > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.test(trimmed)) {
+            return 'Укажите корректный e-mail, например name@example.ru.';
+        }
+
+        return '';
     },
     message(value) {
         const length = value.trim().length;
@@ -42,6 +71,10 @@ const VALIDATORS = {
 
         if (length < MIN_MESSAGE_LENGTH) {
             return `Опишите вопрос подробнее — не менее ${MIN_MESSAGE_LENGTH} символов.`;
+        }
+
+        if (length > MAX_MESSAGE_LENGTH) {
+            return `Сократите текст обращения до ${MAX_MESSAGE_LENGTH} символов (сейчас ${length}).`;
         }
 
         return '';

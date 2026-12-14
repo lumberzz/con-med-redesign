@@ -77,7 +77,7 @@ $cmActiveNavKey = match ($cmCurrentPage) {
                             $cmItemKey = (string) ($cmItem['key'] ?? '');
                             $cmItemType = (string) ($cmItem['type'] ?? 'link');
                             $cmItemLabel = (string) ($cmItem['label'] ?? '');
-                            $cmItemHref = (string) ($cmItem['href'] ?? '#');
+                            $cmItemHref = cm_safe_href((string) ($cmItem['href'] ?? '#'));
                             $cmIsActive = $cmActiveNavKey !== '' && $cmActiveNavKey === $cmItemKey;
                             ?>
                             <?php if ($cmItemType === 'mega' && $cmMegaNav !== []): ?>
@@ -104,7 +104,7 @@ $cmActiveNavKey = match ($cmCurrentPage) {
                                                         <ul class="cm-mega__list">
                                                             <?php foreach (($cmMegaGroup['links'] ?? []) as $cmMegaLink): ?>
                                                                 <li>
-                                                                    <a class="cm-mega__link" href="<?= cm_e((string) ($cmMegaLink['href'] ?? '#')) ?>">
+                                                                    <a class="cm-mega__link" href="<?= cm_e(cm_safe_href((string) ($cmMegaLink['href'] ?? '#'))) ?>">
                                                                         <?= cm_e((string) ($cmMegaLink['label'] ?? '')) ?>
                                                                     </a>
                                                                 </li>
@@ -149,6 +149,7 @@ $cmActiveNavKey = match ($cmCurrentPage) {
                         id="cm-search-input"
                         type="search"
                         name="q"
+                        maxlength="100"
                         placeholder="Поиск по сайту"
                         autocomplete="off"
                     >
@@ -200,6 +201,7 @@ $cmActiveNavKey = match ($cmCurrentPage) {
                         id="cm-search-panel-input"
                         type="search"
                         name="q"
+                        maxlength="100"
                         placeholder="Поиск по вебинарам, журналам и специальностям"
                         autocomplete="off"
                     >

@@ -171,6 +171,7 @@ require __DIR__ . '/includes/header.php';
                                 id="cm-filter-search"
                                 type="search"
                                 name="q"
+                                maxlength="100"
                                 placeholder="Название или спикер"
                                 autocomplete="off"
                                 spellcheck="false"

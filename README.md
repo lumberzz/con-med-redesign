@@ -82,7 +82,7 @@ SCSS (Sass 1.109, без фреймворков)
   └─ _mixins.scss              cm-up/cm-down, cm-container, cm-serif, cm-meta, cm-truncate, cm-focus-ring
   └─ _base.scss                типографика элементов, .cm-container, skip-link, visually-hidden, reduced-motion
   └─ blocks/_cm-*.scss         36 партиалов — один BEM-блок на файл (.cm-блок__элемент--модификатор)
-  └─ main.scss                 точка входа → assets/css/main.css (минифицирован, source map)
+  └─ main.scss                 точка входа → assets/css/main.css (минифицирован, без source map)
 
 Bootstrap 5.3.3 — только изолированные bootstrap-grid.min.css и bootstrap-utilities.min.css
   └─ подключаются с CDN + SRI; Reboot и компоненты (.btn, .card, .navbar, .modal, .form-control…) не загружаются;
@@ -208,7 +208,7 @@ src/scss/
   main.scss                Точка входа
 src/js/native/             8 нативных ES-модулей (см. «Архитектура»)
 src/js/jquery/             Зарезервировано под legacy-плагины (пусто)
-assets/css/main.css        Скомпилированный CSS + source map
+assets/css/main.css        Скомпилированный CSS (минифицирован, без source map)
 assets/icons/favicon.svg   Фавикон
 ```
 
@@ -220,7 +220,7 @@ assets/icons/favicon.svg   Фавикон
 ```bash
 # 1. (опционально) пересобрать CSS
 npm install
-npm run buildcss        # sass src/scss/main.scss → assets/css/main.css (compressed + source map)
+npm run buildcss        # sass src/scss/main.scss → assets/css/main.css (compressed, no source map)
 npm run watchcss        # режим наблюдения при разработке
 
 # 2. запустить встроенный сервер PHP из корня проекта

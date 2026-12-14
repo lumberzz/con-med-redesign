@@ -4,8 +4,8 @@
   "private": true,
   "description": "CON-MED.RU academic editorial redesign — PHP + SCSS + vanilla JS prototype",
   "scripts": {
-    "buildcss": "sass src/scss/main.scss assets/css/main.css --style=compressed --source-map",
-    "watchcss": "sass --watch src/scss:assets/css --style=expanded --source-map",
+    "buildcss": "sass src/scss/main.scss assets/css/main.css --style=compressed --no-source-map",
+    "watchcss": "sass --watch src/scss:assets/css --style=expanded --no-source-map",
     "build": "npm run buildcss",
     "serve": "php -S localhost:8000"
   },

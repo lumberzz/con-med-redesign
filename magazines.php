@@ -174,7 +174,7 @@ require __DIR__ . '/includes/header.php';
                                     </button>
                                     <a
                                         class="cm-journal-card__site-link"
-                                        href="<?= cm_e((string) ($cmJournal['url'] ?? '')) ?>"
+                                        href="<?= cm_e(cm_safe_href((string) ($cmJournal['url'] ?? ''))) ?>"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -252,7 +252,7 @@ require __DIR__ . '/includes/header.php';
                                 <h4 class="cm-partner-item__title">
                                     <a
                                         class="cm-partner-item__link"
-                                        href="<?= cm_e((string) ($cmProject['url'] ?? '')) ?>"
+                                        href="<?= cm_e(cm_safe_href((string) ($cmProject['url'] ?? ''))) ?>"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -287,7 +287,7 @@ require __DIR__ . '/includes/header.php';
                                 <h4 class="cm-partner-item__title">
                                     <a
                                         class="cm-partner-item__link"
-                                        href="<?= cm_e((string) ($cmPartner['url'] ?? '')) ?>"
+                                        href="<?= cm_e(cm_safe_href((string) ($cmPartner['url'] ?? ''))) ?>"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >

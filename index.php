@@ -381,7 +381,7 @@ require __DIR__ . '/includes/header.php';
             <ul class="cm-news-list">
                 <?php foreach ($cmHomeNews as $cmNewsItem): ?>
                     <?php
-                    $cmNewsHref = (string) ($cmNewsItem['url'] ?? '#');
+                    $cmNewsHref = cm_safe_href((string) ($cmNewsItem['url'] ?? '#'));
                     $cmNewsIsExternal = $cmIsExternal($cmNewsHref);
                     ?>
                     <li class="cm-news-list__item">

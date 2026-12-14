@@ -125,7 +125,9 @@ export function initConferencesFilter() {
                 : 'all',
             type: validTypes.has(requestedType) ? requestedType : '',
             nmo: params.get('nmo') === '1',
-            query: params.get('q') || '',
+            // Client-side defence-in-depth: mirror the 100-char maxlength of
+            // the search inputs so a crafted link cannot inject a huge query.
+            query: (params.get('q') || '').slice(0, 100),
         };
     };
 

@@ -19,6 +19,65 @@ function cm_e(?string $value): string
 }
 
 /**
+ * Allow only relative paths/anchors and explicit safe schemes in href values.
+ *
+ * Defence-in-depth for links coming from data (mock arrays, and later a CMS/API):
+ * `cm_e()` escapes quotes and angle brackets but does not neutralise dangerous
+ * schemes such as `javascript:` or `data:`. Anything outside the allow-list is
+ * replaced with `$fallback`.
+ *
+ * Allowed:
+ *   • in-page anchors and root-relative or query-only paths: `#top`, `/news`,
+ *     `?q=…`;
+ *   • scheme-less relative paths used across the prototype: `conferences.php`,
+ *     `about.php#rules`, `magazines.php?…` — provided no scheme precedes the
+ *     first `/`, `?` or `#`;
+ *   • absolute URLs with an explicit safe scheme: `https://`, `http://`,
+ *     `mailto:`, `tel:`.
+ * Everything else (javascript:, data:, vbscript:, protocol-relative `//host`,
+ * control characters) falls back to `$fallback`.
+ */
+function cm_safe_href(?string $href, string $fallback = '#'): string
+{
+    $href = trim((string) $href);
+
+    if ($href === '') {
+        return $fallback;
+    }
+
+    // Control characters could break out of the attribute or split the URL.
+    if (preg_match('/[\x00-\x1F\x7F]/', $href) === 1) {
+        return $fallback;
+    }
+
+    // Protocol-relative URLs ("//host/path", "/\host/path") are not local paths.
+    if (str_starts_with($href, '//') || str_starts_with($href, '/\\')) {
+        return $fallback;
+    }
+
+    // In-page anchors, root-relative and query-only references.
+    if ($href[0] === '/' || $href[0] === '#' || $href[0] === '?') {
+        return $href;
+    }
+
+    // Explicit safe schemes.
+    if (preg_match('/^(https?:\/\/|mailto:|tel:)/i', $href) === 1) {
+        return $href;
+    }
+
+    // Scheme-less relative path ("conferences.php", "about.php#rules").
+    // A colon before the first "/", "?" or "#" would mean a scheme
+    // (javascript:, data:, vbscript: …) and is rejected.
+    $schemePart = substr($href, 0, strcspn($href, '/?#'));
+
+    if (strpos($schemePart, ':') === false) {
+        return $href;
+    }
+
+    return $fallback;
+}
+
+/**
  * Format an integer with a non-breaking-space thousands separator (ru_RU).
  */
 function cm_format_number(int|float $number, int $decimals = 0): string

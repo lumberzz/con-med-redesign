@@ -58,7 +58,7 @@ $cmCopyrightYears = $cmCopyrightSince > 0 && $cmCopyrightSince < (int) $cmYear
                         <ul class="cm-footer__nav-list">
                             <?php foreach (($cmColumn['links'] ?? []) as $cmLink): ?>
                                 <?php
-                                $cmHref = (string) ($cmLink['href'] ?? '#');
+                                $cmHref = cm_safe_href((string) ($cmLink['href'] ?? '#'));
                                 $cmIsExternal = $cmIsExternalLink($cmHref);
                                 ?>
                                 <li class="cm-footer__nav-item">
@@ -105,7 +105,7 @@ $cmCopyrightYears = $cmCopyrightSince > 0 && $cmCopyrightSince < (int) $cmYear
                             <h2 class="cm-footer__social-title"><?= cm_e((string) ($cmSocialGroup['title'] ?? '')) ?></h2>
                             <ul class="cm-footer__social-list">
                                 <?php foreach (($cmSocialGroup['links'] ?? []) as $cmSocialLink): ?>
-                                    <?php $cmSocialHref = (string) ($cmSocialLink['href'] ?? '#'); ?>
+                                    <?php $cmSocialHref = cm_safe_href((string) ($cmSocialLink['href'] ?? '#')); ?>
                                     <li>
                                         <a
                                             class="cm-footer__social-link"
