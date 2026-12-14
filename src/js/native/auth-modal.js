@@ -1,4 +1,5 @@
 import { isElementVisible, lockScroll, trapFocus, unlockScroll } from './utils.js';
+import { login, loginDemo, register } from './session.js';
 
 const COPY = {
     login: {
@@ -7,7 +8,7 @@ const COPY = {
     },
     register: {
         title: 'Регистрация специалиста',
-        note: 'Укажите рабочий e-mail. После регистрации откроется доступ к журналам, вебинарам и лекториям.',
+        note: 'Укажите ФИО и рабочий e-mail. После регистрации откроется доступ к журналам, вебинарам и личному кабинету.',
     },
     reset: {
         title: 'Восстановление пароля',
@@ -15,15 +16,12 @@ const COPY = {
     },
 };
 
-const STATUS = {
-    login: 'Демонстрационный режим: данные проверены. Отправка формы будет подключена к API.',
-    register: 'Демонстрационный режим: данные проверены. Регистрация будет доступна после подключения API.',
-    reset: 'Демонстрационный режим: если адрес зарегистрирован, ссылка для восстановления будет отправлена.',
-};
+const RESET_STATUS = 'Демонстрационный режим: если адрес зарегистрирован, ссылка для восстановления будет отправлена.';
 
 /**
- * Doctor authentication dialog: login / register tabs, password reset,
- * native validation, focus trap, Escape/backdrop dismissal and scroll lock.
+ * Doctor authentication dialog: login / registration tabs, one-click demo
+ * login, password reset, localStorage-backed demo session, focus trap,
+ * Escape/backdrop dismissal and scroll lock.
  */
 export function initAuthModal() {
     const modal = document.querySelector('[data-cm-auth-modal]');
@@ -41,6 +39,7 @@ export function initAuthModal() {
     const forms = Array.from(modal.querySelectorAll('[data-cm-auth-form]'));
     const resetButton = modal.querySelector('[data-cm-auth-reset]');
     const backButton = modal.querySelector('[data-cm-auth-back]');
+    const demoButton = modal.querySelector('[data-cm-auth-demo]');
 
     if (!dialog || !title || !note || !tabs) {
         return;
@@ -48,8 +47,20 @@ export function initAuthModal() {
 
     let activeMode = 'login';
     let lastFocused = null;
+    let busy = false;
 
     const panelFor = (mode) => panels.find((panel) => panel.dataset.cmAuthPanel === mode);
+
+    const setStatus = (form, message, state = 'success') => {
+        const status = form.querySelector('.cm-auth-form__status');
+
+        if (!status) {
+            return;
+        }
+
+        status.textContent = message;
+        status.dataset.state = state;
+    };
 
     const clearStatuses = () => {
         forms.forEach((form) => {
@@ -57,13 +68,16 @@ export function initAuthModal() {
 
             if (status) {
                 status.textContent = '';
+                delete status.dataset.state;
             }
         });
     };
 
     const focusFirstField = (mode) => {
         const panel = panelFor(mode);
-        const field = panel ? panel.querySelector('input:not([type="hidden"]), button') : null;
+        const field = panel
+            ? (panel.querySelector('input:not([type="hidden"])') || panel.querySelector('button'))
+            : null;
 
         if (field) {
             field.focus();
@@ -103,6 +117,36 @@ export function initAuthModal() {
         }
     };
 
+    const close = ({ restoreFocus = true } = {}) => {
+        if (modal.hidden) {
+            return;
+        }
+
+        modal.hidden = true;
+        unlockScroll('auth');
+        document.removeEventListener('keydown', onKeydown);
+        clearStatuses();
+        document.dispatchEvent(new CustomEvent('cm:auth-close'));
+
+        if (!restoreFocus) {
+            return;
+        }
+
+        if (lastFocused && isElementVisible(lastFocused)) {
+            lastFocused.focus();
+            return;
+        }
+
+        // The opener may live inside the now-closed mobile drawer or has been
+        // replaced by the authenticated profile block.
+        const fallback = Array.from(document.querySelectorAll('[data-cm-auth-user] a[href="account.php"], [data-cm-nav-toggle]'))
+            .find((element) => isElementVisible(element));
+
+        if (fallback instanceof HTMLElement) {
+            fallback.focus();
+        }
+    };
+
     const onKeydown = (event) => {
         if (event.key === 'Escape') {
             event.preventDefault();
@@ -120,41 +164,57 @@ export function initAuthModal() {
         }
 
         const active = document.activeElement;
-        lastFocused = active instanceof HTMLElement && active !== document.body
-            ? active
-            : opener;
+        lastFocused = opener instanceof HTMLElement
+            ? opener
+            : (active instanceof HTMLElement && active !== document.body ? active : null);
         modal.hidden = false;
         lockScroll('auth');
         setMode(mode);
         document.addEventListener('keydown', onKeydown);
 
-        document.dispatchEvent(new CustomEvent('cm:auth-open', { detail: { mode } }));
+        document.dispatchEvent(new CustomEvent('cm:auth-open', { detail: { mode, opener: lastFocused } }));
 
         window.requestAnimationFrame(() => {
             focusFirstField(mode);
         });
     };
 
-    const close = () => {
-        if (modal.hidden) {
-            return;
-        }
+    /**
+     * Close after a successful login/registration. Focus is handed to the page
+     * module that reacted to `cm:session-change` (account dashboard heading or
+     * webinar player); otherwise it moves to the new header profile link.
+     */
+    const finishAuth = () => {
+        close({ restoreFocus: false });
 
-        modal.hidden = true;
-        unlockScroll('auth');
-        document.removeEventListener('keydown', onKeydown);
-        clearStatuses();
+        window.requestAnimationFrame(() => {
+            const active = document.activeElement;
 
-        if (lastFocused && isElementVisible(lastFocused)) {
-            lastFocused.focus();
-            return;
-        }
+            if (active instanceof HTMLElement && active !== document.body && isElementVisible(active)) {
+                return;
+            }
 
-        // The opener may live inside the now-closed mobile drawer.
-        const navToggle = document.querySelector('[data-cm-nav-toggle]');
+            const profileLink = Array.from(document.querySelectorAll('[data-cm-auth-user] a[href="account.php"]'))
+                .find((element) => isElementVisible(element));
 
-        if (navToggle && isElementVisible(navToggle)) {
-            navToggle.focus();
+            if (profileLink instanceof HTMLElement) {
+                profileLink.focus();
+            }
+        });
+    };
+
+    const setBusy = (state) => {
+        busy = state;
+        forms.forEach((form) => {
+            const submit = form.querySelector('.cm-auth-form__submit');
+
+            if (submit instanceof HTMLButtonElement) {
+                submit.disabled = state;
+            }
+        });
+
+        if (demoButton instanceof HTMLButtonElement) {
+            demoButton.disabled = state;
         }
     };
 
@@ -230,27 +290,88 @@ export function initAuthModal() {
     }
 
     // -------------------------------------------------------------------------
-    // Demo submit — validates, then explains that the API is not connected yet
+    // One-click demo login
+    // -------------------------------------------------------------------------
+    if (demoButton) {
+        demoButton.addEventListener('click', () => {
+            if (busy) {
+                return;
+            }
+
+            try {
+                loginDemo();
+                finishAuth();
+            } catch (error) {
+                const form = demoButton.closest('[data-cm-auth-form]');
+
+                if (form) {
+                    setStatus(form, error instanceof Error ? error.message : 'Не удалось выполнить вход.', 'error');
+                }
+            }
+        });
+    }
+
+    // -------------------------------------------------------------------------
+    // Forms: real client-side login / registration / reset
     // -------------------------------------------------------------------------
     forms.forEach((form) => {
-        const status = form.querySelector('.cm-auth-form__status');
         const kind = form.dataset.cmAuthForm;
 
-        if (status) {
-            form.addEventListener('input', () => {
-                status.textContent = '';
-            });
-        }
+        form.addEventListener('input', () => {
+            setStatus(form, '');
+        });
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             event.preventDefault();
 
             if (!form.reportValidity()) {
                 return;
             }
 
-            if (status) {
-                status.textContent = STATUS[kind] || STATUS.login;
+            if (kind === 'reset') {
+                setStatus(form, RESET_STATUS, 'success');
+                return;
+            }
+
+            if (busy) {
+                return;
+            }
+
+            setBusy(true);
+            setStatus(form, '');
+
+            try {
+                if (kind === 'login') {
+                    const email = form.elements.namedItem('login');
+                    const password = form.elements.namedItem('password');
+
+                    await login(
+                        email instanceof HTMLInputElement ? email.value : '',
+                        password instanceof HTMLInputElement ? password.value : ''
+                    );
+                    form.reset();
+                    finishAuth();
+                } else if (kind === 'register') {
+                    const fullName = form.elements.namedItem('fullName');
+                    const email = form.elements.namedItem('email');
+                    const password = form.elements.namedItem('password');
+
+                    await register({
+                        fullName: fullName instanceof HTMLInputElement ? fullName.value : '',
+                        email: email instanceof HTMLInputElement ? email.value : '',
+                        password: password instanceof HTMLInputElement ? password.value : '',
+                    });
+                    form.reset();
+                    finishAuth();
+                }
+            } catch (error) {
+                setStatus(
+                    form,
+                    error instanceof Error ? error.message : 'Не удалось выполнить действие. Попробуйте ещё раз.',
+                    'error'
+                );
+            } finally {
+                setBusy(false);
             }
         });
     });

@@ -1,0 +1,262 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-cert-modal — demo NMO certificate dialog
+// =============================================================================
+.cm-cert-modal {
+    position: fixed;
+    inset: 0;
+    z-index: $cm-z-index-modal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $cm-space-4;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background-color: $cm-color-scrim-strong;
+    }
+
+    &__dialog {
+        position: relative;
+        width: min(100%, 44rem);
+        max-height: calc(100dvh - #{$cm-space-8});
+        padding: $cm-space-5;
+        overflow-y: auto;
+        border-top: $cm-border-width-strong solid $cm-color-accent;
+        background-color: $cm-color-surface;
+        box-shadow: $cm-shadow-modal;
+        animation: cm-auth-in 180ms ease;
+
+        @include cm-up(sm) {
+            padding: $cm-space-6;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: $cm-space-2;
+        right: $cm-space-2;
+        display: inline-flex;
+        width: $cm-control-height-md;
+        height: $cm-control-height-md;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: $cm-color-ink;
+        cursor: pointer;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent;
+        }
+    }
+
+    &__preview {
+        padding: $cm-space-6 $cm-space-4;
+        border: $cm-border-width solid $cm-color-rule;
+        background-color: #fbfaf7;
+        text-align: center;
+
+        @include cm-up(sm) {
+            padding: $cm-space-8;
+        }
+    }
+
+    &__eyebrow {
+        @include cm-meta;
+
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-accent-strong;
+        font-size: $cm-font-size-2xs;
+    }
+
+    &__kicker {
+        @include cm-meta;
+
+        margin: 0 0 $cm-space-2;
+        color: $cm-color-ink-muted;
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-2xl);
+
+        margin: 0 0 $cm-space-3;
+    }
+
+    &__desc {
+        margin: 0 0 $cm-space-2;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-sm;
+    }
+
+    &__person {
+        @include cm-serif($cm-font-size-2xl, $cm-font-weight-bold);
+
+        margin: 0 0 $cm-space-4;
+    }
+
+    &__text {
+        margin: 0 0 $cm-space-2;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-sm;
+    }
+
+    &__event {
+        @include cm-serif($cm-font-size-xl);
+
+        margin: 0 0 $cm-space-4;
+    }
+
+    &__points {
+        display: inline-flex;
+        align-items: baseline;
+        gap: $cm-space-1-5;
+        margin: 0 0 $cm-space-5;
+        padding: $cm-space-2 $cm-space-4;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-nmo-soft;
+        color: $cm-color-nmo;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+
+        strong {
+            font-family: $cm-font-serif;
+            font-size: $cm-font-size-xl;
+            font-weight: $cm-font-weight-bold;
+        }
+    }
+
+    &__meta {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: $cm-space-3;
+        max-width: 34rem;
+        margin: 0 auto $cm-space-5;
+        padding: $cm-space-4 0;
+        border-top: $cm-border-width solid $cm-color-rule;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+        text-align: left;
+
+        @include cm-up(sm) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        dt {
+            @include cm-meta;
+
+            margin: 0 0 2px;
+            color: $cm-color-ink-muted;
+            font-size: $cm-font-size-2xs;
+        }
+
+        dd {
+            margin: 0;
+            color: $cm-color-ink;
+            font-size: $cm-font-size-sm;
+            font-weight: $cm-font-weight-medium;
+            line-height: $cm-line-height-snug;
+            overflow-wrap: anywhere;
+        }
+
+        code {
+            font-family: $cm-font-mono;
+            font-size: $cm-font-size-xs;
+        }
+    }
+
+    &__meta-item {
+        min-width: 0;
+    }
+
+    &__sign {
+        margin: 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-2xs;
+        line-height: $cm-line-height-base;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $cm-space-3;
+        margin-top: $cm-space-5;
+    }
+
+    &__download {
+        display: inline-flex;
+        min-height: $cm-control-height-lg;
+        flex: 1 1 16rem;
+        align-items: center;
+        justify-content: center;
+        padding: $cm-space-2 $cm-space-4;
+        border: $cm-border-width solid $cm-color-accent;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-accent;
+        color: $cm-color-ink-inverse;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-align: center;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color);
+
+        &:hover {
+            border-color: $cm-color-accent-strong;
+            background-color: $cm-color-accent-strong;
+        }
+    }
+
+    &__again {
+        display: inline-flex;
+        min-height: $cm-control-height-lg;
+        align-items: center;
+        justify-content: center;
+        padding: $cm-space-2 $cm-space-5;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-ink;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color);
+
+        &:hover {
+            background-color: $cm-color-surface-muted;
+        }
+    }
+
+    &__status {
+        min-height: 1.25rem;
+        margin: $cm-space-3 0 0;
+        color: $cm-color-nmo;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+
+        &[data-state="error"] {
+            color: $cm-color-accent-strong;
+        }
+    }
+}

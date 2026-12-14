@@ -1,0 +1,32 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-detail-section-head — heading of «Лекторы» / «Программа»
+// =============================================================================
+.cm-detail-section-head {
+    margin: 0 0 $cm-space-5;
+    padding-top: $cm-space-5;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+
+    &__eyebrow {
+        @include cm-meta;
+
+        margin: 0 0 $cm-space-2;
+        color: $cm-color-accent;
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-xl);
+
+        margin: 0;
+    }
+
+    &__note {
+        max-width: 62ch;
+        margin: $cm-space-2 0 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+    }
+}

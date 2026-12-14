@@ -1,0 +1,178 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-podcasts-strip — three fresh episodes on the home page
+// =============================================================================
+.cm-podcasts-strip {
+    padding-block: $cm-space-10;
+    border-bottom: $cm-border-width solid $cm-color-rule;
+    background-color: $cm-color-surface;
+
+    @include cm-up(lg) {
+        padding-block: $cm-space-16;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: $cm-space-6;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        @include cm-up(md) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: $cm-space-5;
+        }
+
+        @include cm-up(lg) {
+            gap: $cm-space-6;
+        }
+    }
+
+    &__item {
+        display: flex;
+        min-width: 0;
+    }
+
+    &__card {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+        padding-top: $cm-space-4;
+        border-top: $cm-border-width-strong solid $cm-color-ink;
+
+        @include cm-transition(border-color);
+
+        &:hover {
+            border-top-color: $cm-color-accent;
+        }
+    }
+
+    &__meta {
+        @include cm-meta;
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: $cm-space-1 $cm-space-2;
+        margin: 0 0 $cm-space-2;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-2xs;
+    }
+
+    &__cycle {
+        color: $cm-color-accent-strong;
+    }
+
+    &__sep {
+        color: $cm-color-rule-strong;
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-lg, $cm-font-weight-bold);
+
+        margin: 0 0 $cm-space-2;
+    }
+
+    &__link {
+        color: $cm-color-ink;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent-strong;
+        }
+    }
+
+    &__host {
+        margin: 0 0 $cm-space-4;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+    }
+
+    &__footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $cm-space-3;
+        margin-top: auto;
+        padding-top: $cm-space-3;
+        border-top: $cm-border-width solid $cm-color-rule;
+    }
+
+    &__duration {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-1 $cm-space-2;
+        margin: 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__play {
+        display: inline-flex;
+        min-height: $cm-control-height-sm;
+        align-items: center;
+        justify-content: center;
+        gap: $cm-space-2;
+        padding: $cm-space-1-5 $cm-space-3;
+        border: $cm-border-width solid $cm-color-accent;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-accent-strong;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        white-space: nowrap;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color, color);
+
+        &:hover {
+            border-color: $cm-color-accent;
+            background-color: $cm-color-accent;
+            color: $cm-color-ink-inverse;
+        }
+
+        &[aria-pressed="true"] {
+            border-color: $cm-color-accent;
+            background-color: $cm-color-accent;
+            color: $cm-color-ink-inverse;
+
+            &:hover {
+                border-color: $cm-color-accent-strong;
+                background-color: $cm-color-accent-strong;
+            }
+        }
+    }
+
+    &__icon {
+        flex-shrink: 0;
+
+        &--pause {
+            display: none;
+        }
+    }
+
+    &__play[aria-pressed="true"] &__icon--play {
+        display: none;
+    }
+
+    &__play[aria-pressed="true"] &__icon--pause {
+        display: block;
+    }
+}

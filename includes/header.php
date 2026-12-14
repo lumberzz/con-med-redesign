@@ -26,7 +26,8 @@ $cmContentEmail = (string) ($cmSite['emails']['content'] ?? 'content@con-med.ru'
 
 $cmActiveNavKey = match ($cmCurrentPage) {
     'magazines' => 'library',
-    'conferences' => 'webinars',
+    'conferences', 'webinar-detail' => 'webinars',
+    'podcasts' => 'podcasts',
     'about' => 'about',
     default => '',
 };
@@ -43,12 +44,25 @@ $cmActiveNavKey = match ($cmCurrentPage) {
             <?php endif; ?>
 
             <div class="cm-header__auth">
-                <button class="cm-header__auth-link" type="button" data-cm-auth-open="login">Войти</button>
-                <span class="cm-header__auth-divider" aria-hidden="true"></span>
-                <button class="cm-header__auth-link cm-header__auth-link--accent" type="button" data-cm-auth-open="register">
-                    <span class="cm-header__auth-full">Зарегистрироваться</span>
-                    <span class="cm-header__auth-short">Регистрация</span>
-                </button>
+                <div class="cm-header__guest" data-cm-auth-guest>
+                    <button class="cm-header__auth-link" type="button" data-cm-auth-open="login">Войти</button>
+                    <span class="cm-header__auth-divider" aria-hidden="true"></span>
+                    <button class="cm-header__auth-link cm-header__auth-link--accent" type="button" data-cm-auth-open="register">
+                        <span class="cm-header__auth-full">Зарегистрироваться</span>
+                        <span class="cm-header__auth-short">Регистрация</span>
+                    </button>
+                </div>
+
+                <div class="cm-header__profile" data-cm-auth-user hidden>
+                    <a class="cm-header__profile-link" href="account.php">
+                        <span class="cm-header__profile-label-full">Личный кабинет</span>
+                        <span class="cm-header__profile-label-short">Кабинет</span>
+                        <span class="cm-header__profile-sep" aria-hidden="true">·</span>
+                        <span class="cm-header__profile-name" data-cm-user-short>Смирнов А.В.</span>
+                    </a>
+                    <span class="cm-header__auth-divider" aria-hidden="true"></span>
+                    <button class="cm-header__auth-link" type="button" data-cm-logout>Выйти</button>
+                </div>
             </div>
         </div>
     </div>
@@ -129,10 +143,16 @@ $cmActiveNavKey = match ($cmCurrentPage) {
                     </ul>
 
                     <div class="cm-nav__footer">
-                        <p class="cm-nav__footer-label">Доступ для специалистов</p>
-                        <div class="cm-nav__footer-actions">
+                        <p class="cm-nav__footer-label" data-cm-auth-label>Доступ для специалистов</p>
+                        <div class="cm-nav__footer-actions" data-cm-auth-guest>
                             <button class="cm-nav__footer-button" type="button" data-cm-auth-open="login">Войти</button>
                             <button class="cm-nav__footer-button cm-nav__footer-button--accent" type="button" data-cm-auth-open="register">Регистрация</button>
+                        </div>
+                        <div class="cm-nav__footer-user" data-cm-auth-user hidden>
+                            <a class="cm-nav__footer-profile" href="account.php">
+                                Личный кабинет · <span data-cm-user-short>Смирнов А.В.</span>
+                            </a>
+                            <button class="cm-nav__footer-button" type="button" data-cm-logout>Выйти</button>
                         </div>
                         <a class="cm-nav__email" href="mailto:<?= cm_e($cmContentEmail) ?>"><?= cm_e($cmContentEmail) ?></a>
                     </div>

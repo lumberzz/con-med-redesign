@@ -235,8 +235,8 @@ require __DIR__ . '/includes/header.php';
                             $cmCardEvent = $cmEvent;
                             $cmCardSpecializationName = $cmSpecializationName;
                             $cmCardTagUrl = $cmSpecializationTagUrl;
-                            $cmCardHref = '#cm-auth-modal';
-                            $cmCardAuthMode = 'register';
+                            $cmCardHref = 'webinar-detail.php?id=' . (int) $cmEvent['detail_id'];
+                            $cmCardAuthMode = '';
                             require __DIR__ . '/includes/webinar-card.php';
                             ?>
                         </li>
@@ -269,8 +269,8 @@ require __DIR__ . '/includes/header.php';
                             $cmCardEvent = $cmEvent;
                             $cmCardSpecializationName = $cmSpecializationName;
                             $cmCardTagUrl = $cmSpecializationTagUrl;
-                            $cmCardHref = '#cm-auth-modal';
-                            $cmCardAuthMode = 'login';
+                            $cmCardHref = 'webinar-detail.php?id=' . (int) $cmEvent['detail_id'];
+                            $cmCardAuthMode = '';
                             require __DIR__ . '/includes/webinar-card.php';
                             ?>
                         </li>

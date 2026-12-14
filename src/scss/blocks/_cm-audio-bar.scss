@@ -1,0 +1,346 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-audio-bar — fixed bottom podcast player (all pages)
+// =============================================================================
+.cm-has-audio-bar {
+    padding-bottom: 13rem;
+
+    @include cm-up(md) {
+        padding-bottom: 10.5rem;
+    }
+
+    @include cm-up(xl) {
+        padding-bottom: 7rem;
+    }
+}
+
+.cm-audio-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: $cm-z-index-audio-bar;
+    border-top: $cm-border-width-strong solid $cm-color-accent;
+    background-color: $cm-color-surface;
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 14%);
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "info close"
+            "timeline timeline"
+            "transport transport"
+            "controls controls";
+        align-items: center;
+        gap: $cm-space-2 $cm-space-3;
+        padding-top: $cm-space-2;
+        padding-bottom: $cm-space-3;
+
+        @include cm-up(md) {
+            grid-template-areas:
+                "info close"
+                "timeline transport"
+                "controls controls";
+            gap: $cm-space-3 $cm-space-4;
+            padding-top: $cm-space-3;
+        }
+
+        @include cm-up(xl) {
+            grid-template-columns: minmax(0, 1.1fr) minmax(11rem, 1.7fr) auto auto auto;
+            grid-template-areas: "info timeline transport controls close";
+            gap: $cm-space-4;
+            padding-top: $cm-space-3;
+            padding-bottom: $cm-space-3;
+        }
+    }
+
+    &__info {
+        grid-area: info;
+        min-width: 0;
+    }
+
+    &__eyebrow {
+        @include cm-meta;
+
+        margin: 0 0 2px;
+        overflow: hidden;
+        color: $cm-color-accent-strong;
+        font-size: $cm-font-size-2xs;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__title {
+        margin: 0;
+        overflow: hidden;
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        @include cm-up(xl) {
+            font-size: $cm-font-size-base;
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Timeline
+    // -------------------------------------------------------------------------
+    &__timeline {
+        display: grid;
+        min-width: 0;
+        grid-area: timeline;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: $cm-space-2;
+    }
+
+    &__time {
+        min-width: 2.25rem;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__progress,
+    &__volume-range {
+        min-height: 1.5rem;
+        margin: 0;
+        accent-color: $cm-color-accent;
+        cursor: pointer;
+    }
+
+    &__progress {
+        width: 100%;
+    }
+
+    // -------------------------------------------------------------------------
+    // Transport
+    // -------------------------------------------------------------------------
+    &__transport {
+        display: flex;
+        grid-area: transport;
+        align-items: center;
+        justify-content: center;
+        gap: $cm-space-2;
+    }
+
+    &__skip {
+        display: inline-flex;
+        min-width: 3.25rem;
+        min-height: $cm-control-height-md;
+        align-items: center;
+        justify-content: center;
+        padding: 0 $cm-space-2;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-ink;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        white-space: nowrap;
+        cursor: pointer;
+
+        @include cm-transition(color, border-color, background-color);
+
+        &:hover {
+            border-color: $cm-color-ink;
+            background-color: $cm-color-surface-muted;
+        }
+    }
+
+    &__toggle {
+        display: inline-flex;
+        width: $cm-control-height-md;
+        height: $cm-control-height-md;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: $cm-border-width solid $cm-color-accent;
+        border-radius: 50%;
+        background-color: $cm-color-accent;
+        color: $cm-color-ink-inverse;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color, color);
+
+        &:hover {
+            border-color: $cm-color-accent-strong;
+            background-color: $cm-color-accent-strong;
+        }
+
+        &[aria-pressed="true"] {
+            background-color: $cm-color-surface;
+            color: $cm-color-accent-strong;
+
+            &:hover {
+                background-color: $cm-color-accent-soft;
+            }
+        }
+    }
+
+    &__icon {
+        flex-shrink: 0;
+
+        &--pause,
+        &--muted {
+            display: none;
+        }
+    }
+
+    &__toggle[aria-pressed="true"] &__icon--play {
+        display: none;
+    }
+
+    &__toggle[aria-pressed="true"] &__icon--pause {
+        display: block;
+    }
+
+    // -------------------------------------------------------------------------
+    // Speed + volume
+    // -------------------------------------------------------------------------
+    &__controls {
+        display: flex;
+        min-width: 0;
+        grid-area: controls;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $cm-space-2;
+
+        @include cm-up(md) {
+            gap: $cm-space-3;
+        }
+    }
+
+    &__rates {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 2px;
+        border: $cm-border-width solid $cm-color-rule;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface-muted;
+    }
+
+    &__rate {
+        min-width: 2.1rem;
+        min-height: 1.75rem;
+        padding: 2px $cm-space-1;
+        border: 0;
+        border-radius: $cm-radius-sm;
+        background-color: transparent;
+        color: $cm-color-ink-secondary;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+
+        @include cm-transition(background-color, color);
+
+        &:hover {
+            color: $cm-color-ink;
+        }
+
+        &[aria-pressed="true"] {
+            background-color: $cm-color-ink;
+            color: $cm-color-ink-inverse;
+        }
+    }
+
+    &__volume {
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+        gap: $cm-space-1-5;
+    }
+
+    &__mute {
+        display: inline-flex;
+        width: $cm-control-height-sm;
+        height: $cm-control-height-sm;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: $cm-radius-sm;
+        background: none;
+        color: $cm-color-ink-secondary;
+        cursor: pointer;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-ink;
+        }
+
+        &[aria-pressed="true"] {
+            color: $cm-color-accent-strong;
+        }
+    }
+
+    &__mute[aria-pressed="true"] &__icon--sound {
+        display: none;
+    }
+
+    &__mute[aria-pressed="true"] &__icon--muted {
+        display: block;
+    }
+
+    &__volume-range {
+        width: 4rem;
+
+        @include cm-up(md) {
+            width: 5rem;
+        }
+    }
+
+    &__close {
+        display: inline-flex;
+        width: $cm-control-height-md;
+        height: $cm-control-height-md;
+        align-self: start;
+        grid-area: close;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: $cm-radius-sm;
+        background: none;
+        color: $cm-color-ink-muted;
+        cursor: pointer;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent-strong;
+        }
+
+        @include cm-up(xl) {
+            align-self: center;
+        }
+    }
+
+    &__audio {
+        display: none;
+    }
+}

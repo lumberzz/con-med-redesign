@@ -1,0 +1,140 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-program — timed webinar programme with clickable timecodes
+// =============================================================================
+.cm-program {
+    margin: 0;
+    padding: 0;
+    border-top: $cm-border-width solid $cm-color-rule;
+    list-style: none;
+
+    &__item {
+        border-bottom: $cm-border-width solid $cm-color-rule;
+
+        @include cm-transition(background-color, box-shadow);
+
+        &--active {
+            background-color: $cm-color-surface-muted;
+            box-shadow: inset 3px 0 0 $cm-color-accent;
+        }
+    }
+
+    &__button {
+        display: grid;
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: $cm-space-2 $cm-space-4;
+        align-items: start;
+        padding: $cm-space-4 $cm-space-2;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-family: $cm-font-sans;
+        text-align: left;
+        cursor: pointer;
+
+        @include cm-transition(background-color);
+
+        &:hover {
+            background-color: $cm-color-surface-muted;
+        }
+
+        @include cm-up(md) {
+            grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+            align-items: center;
+            gap: $cm-space-4;
+            padding: $cm-space-4 $cm-space-3;
+        }
+    }
+
+    &__time {
+        display: flex;
+        align-items: baseline;
+        gap: $cm-space-2;
+
+        @include cm-up(md) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
+    }
+
+    &__clock {
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-lg;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-compact;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__duration {
+        // Secondary ink (not muted) keeps AA contrast on the hovered/active
+        // row, which uses the #f5f5f5 surface.
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-tight;
+        white-space: nowrap;
+    }
+
+    &__content {
+        display: flex;
+        min-width: 0;
+        grid-column: 1 / -1;
+        flex-direction: column;
+        gap: $cm-space-1;
+
+        @include cm-up(md) {
+            grid-column: auto;
+        }
+    }
+
+    &__title {
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-base;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        overflow-wrap: anywhere;
+    }
+
+    &__speakers {
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-base;
+    }
+
+    &__timecode {
+        display: inline-flex;
+        min-height: 1.75rem;
+        align-items: center;
+        justify-self: start;
+        gap: $cm-space-1-5;
+        padding: $cm-space-1 $cm-space-2;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-accent-strong;
+        font-family: $cm-font-mono;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+
+        @include cm-transition(border-color, background-color, color);
+
+        @include cm-up(md) {
+            justify-self: end;
+        }
+    }
+
+    &__button:hover &__timecode,
+    &__item--active &__timecode {
+        border-color: $cm-color-accent;
+        background-color: $cm-color-accent-soft;
+        color: $cm-color-accent-strong;
+    }
+}

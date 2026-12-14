@@ -64,6 +64,20 @@ require_once __DIR__ . '/functions.php';
             data-cm-auth-panel="login"
         >
             <form class="cm-auth-form" action="#" method="post" data-cm-auth-form="login">
+                <div class="cm-auth-form__demo">
+                    <button class="cm-auth-form__demo-button" type="button" data-cm-auth-demo>
+                        <svg class="cm-auth-form__demo-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M9 1.75l1.9 4.1 4.45.55-3.3 3.05.86 4.4L9 11.7l-3.91 2.15.86-4.4-3.3-3.05 4.45-.55L9 1.75z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+                        </svg>
+                        <span>Войти как демо-врач</span>
+                    </button>
+                    <p class="cm-auth-form__hint cm-auth-form__hint--demo">
+                        Д-р Смирнов А.В. · Кардиология, Терапия · 18 ЗЕТ НМО — вход в один клик, без пароля
+                    </p>
+                </div>
+
+                <p class="cm-auth-form__divider"><span>или по e-mail и паролю</span></p>
+
                 <div class="cm-auth-form__field">
                     <label class="cm-auth-form__label" for="cm-auth-login-email">E-mail или логин</label>
                     <input
@@ -104,7 +118,7 @@ require_once __DIR__ . '/functions.php';
                 </label>
 
                 <button class="cm-auth-form__submit" type="submit">Войти</button>
-                <p class="cm-auth-form__status" role="status" aria-live="polite"></p>
+                <p class="cm-auth-form__status" role="status" aria-live="polite" data-cm-auth-status="login"></p>
             </form>
         </div>
 
@@ -117,6 +131,21 @@ require_once __DIR__ . '/functions.php';
             hidden
         >
             <form class="cm-auth-form" action="#" method="post" data-cm-auth-form="register">
+                <div class="cm-auth-form__field">
+                    <label class="cm-auth-form__label" for="cm-auth-register-name">Фамилия, имя, отчество</label>
+                    <input
+                        class="cm-auth-form__input"
+                        id="cm-auth-register-name"
+                        name="fullName"
+                        type="text"
+                        autocomplete="name"
+                        minlength="2"
+                        maxlength="100"
+                        placeholder="Иванова Мария Сергеевна"
+                        required
+                    >
+                </div>
+
                 <div class="cm-auth-form__field">
                     <label class="cm-auth-form__label" for="cm-auth-register-email">E-mail</label>
                     <input
@@ -151,7 +180,7 @@ require_once __DIR__ . '/functions.php';
                 </label>
 
                 <button class="cm-auth-form__submit" type="submit">Зарегистрироваться</button>
-                <p class="cm-auth-form__status" role="status" aria-live="polite"></p>
+                <p class="cm-auth-form__status" role="status" aria-live="polite" data-cm-auth-status="register"></p>
             </form>
         </div>
 
@@ -180,7 +209,7 @@ require_once __DIR__ . '/functions.php';
                 </div>
 
                 <button class="cm-auth-form__submit" type="submit">Отправить ссылку</button>
-                <p class="cm-auth-form__status" role="status" aria-live="polite"></p>
+                <p class="cm-auth-form__status" role="status" aria-live="polite" data-cm-auth-status="reset"></p>
             </form>
 
             <button class="cm-auth-form__back" type="button" data-cm-auth-back>← Вернуться ко входу</button>

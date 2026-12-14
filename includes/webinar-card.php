@@ -12,9 +12,10 @@ declare(strict_types=1);
  *
  * Optional variables:
  *   $cmCardTagUrl    — callable(string $slug): string; renders tags as links
- *   $cmCardHref      — string; card link target (default: conferences.php)
- *   $cmCardAuthMode  — 'login' | 'register'; opens the auth dialog instead of
- *                      navigating (the href stays a valid fallback target)
+ *   $cmCardHref      — string; card link target (default: webinar-detail.php?id=…)
+ *   $cmCardAuthMode  — 'login' | 'register'; optional legacy option that opens
+ *                      the auth dialog instead of navigating (the href stays a
+ *                      valid fallback target)
  *
  * The article carries data-cm-* attributes consumed by
  * src/js/native/conferences-filter.js (tab + specialization + НМО + search).
@@ -37,7 +38,9 @@ $cmCardParts = cm_date_parts($cmCardStartsAt);
 $cmCardDate = cm_format_date($cmCardStartsAt, 'long');
 $cmCardAction = $cmCardIsPast ? 'Смотреть запись' : 'Регистрация';
 $cmCardNmoPoints = (int) ($cmCardEvent['nmo_points'] ?? 0);
-$cmCardHref = isset($cmCardHref) && $cmCardHref !== '' ? (string) $cmCardHref : 'conferences.php';
+$cmCardDetailId = (int) ($cmCardEvent['detail_id'] ?? 0);
+$cmCardDefaultHref = $cmCardDetailId > 0 ? 'webinar-detail.php?id=' . $cmCardDetailId : 'conferences.php';
+$cmCardHref = isset($cmCardHref) && $cmCardHref !== '' ? (string) $cmCardHref : $cmCardDefaultHref;
 $cmCardAuthMode = isset($cmCardAuthMode) && in_array($cmCardAuthMode, ['login', 'register'], true) ? (string) $cmCardAuthMode : '';
 $cmCardSpecs = array_values(array_map('strval', (array) ($cmCardEvent['specializations'] ?? [])));
 $cmCardSpeakerNames = [];

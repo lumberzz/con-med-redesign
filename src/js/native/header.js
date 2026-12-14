@@ -1,4 +1,5 @@
 import { isElementVisible, lockScroll, trapFocus, unlockScroll } from './utils.js';
+import { formatShortName, getSession, logout } from './session.js';
 
 const DESKTOP_QUERY = '(min-width: 62rem)';
 const WIDE_QUERY = '(min-width: 75rem)';
@@ -33,6 +34,61 @@ export function initHeader() {
 
     let navOpen = false;
     let lastFocused = null;
+
+    // -------------------------------------------------------------------------
+    // Session-aware auth area (utility bar + mobile drawer footer)
+    // -------------------------------------------------------------------------
+    const syncSessionUI = () => {
+        const session = getSession();
+        const shortName = session ? formatShortName(session.user.fullName) : '';
+
+        header.querySelectorAll('[data-cm-auth-guest]').forEach((element) => {
+            element.hidden = Boolean(session);
+        });
+
+        header.querySelectorAll('[data-cm-auth-user]').forEach((element) => {
+            element.hidden = !session;
+        });
+
+        header.querySelectorAll('[data-cm-user-short]').forEach((element) => {
+            element.textContent = shortName || 'Смирнов А.В.';
+        });
+
+        const label = header.querySelector('[data-cm-auth-label]');
+
+        if (label) {
+            label.textContent = session ? 'Вы вошли как специалист' : 'Доступ для специалистов';
+        }
+    };
+
+    document.addEventListener('cm:session-change', syncSessionUI);
+    syncSessionUI();
+
+    header.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-cm-logout]');
+
+        if (!button || !header.contains(button)) {
+            return;
+        }
+
+        event.preventDefault();
+        logout();
+
+        window.requestAnimationFrame(() => {
+            const active = document.activeElement;
+
+            if (active instanceof HTMLElement && active !== document.body && isElementVisible(active)) {
+                return;
+            }
+
+            const fallback = Array.from(header.querySelectorAll('[data-cm-auth-guest] [data-cm-auth-open="login"]'))
+                .find((element) => isElementVisible(element));
+
+            if (fallback instanceof HTMLElement) {
+                fallback.focus();
+            }
+        });
+    });
 
     const focusNavClose = () => {
         const closeButton = drawer.querySelector('[data-cm-nav-close]');

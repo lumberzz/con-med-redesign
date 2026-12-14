@@ -229,9 +229,18 @@
     &__actions-main {
         display: flex;
         min-width: 0;
+        flex: 1 1 16rem;
         flex-wrap: wrap;
         align-items: center;
         gap: $cm-space-2 $cm-space-4;
+    }
+
+    &__note {
+        max-width: 62ch;
+        margin: 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-base;
     }
 
     &__toggle {

@@ -124,6 +124,7 @@ $cmCopyrightYears = $cmCopyrightSince > 0 && $cmCopyrightSince < (int) $cmYear
 </footer>
 
 <?php require __DIR__ . '/modals.php'; ?>
+<?php require __DIR__ . '/audio-bar.php'; ?>
 
 <?php
 $cmNativeScriptFile = __DIR__ . '/../src/js/native/app.js';

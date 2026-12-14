@@ -1,0 +1,125 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-speaker-card — lecturer card with regalia
+// =============================================================================
+.cm-speakers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $cm-space-4;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include cm-up(md) {
+        gap: $cm-space-5;
+    }
+
+    &__item {
+        min-width: 0;
+    }
+}
+
+.cm-speaker-card {
+    display: flex;
+    gap: $cm-space-3;
+    padding: $cm-space-4;
+    border: $cm-border-width solid $cm-color-rule;
+    border-left: 3px solid $cm-color-ink;
+    background-color: $cm-color-surface;
+
+    @include cm-up(sm) {
+        gap: $cm-space-4;
+        padding: $cm-space-5;
+    }
+
+    &__avatar {
+        display: inline-flex;
+        width: 3rem;
+        height: 3rem;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: $cm-color-ink;
+        color: $cm-color-ink-inverse;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-base;
+        font-weight: $cm-font-weight-bold;
+        letter-spacing: 0.02em;
+
+        @include cm-up(sm) {
+            width: 3.25rem;
+            height: 3.25rem;
+            font-size: $cm-font-size-lg;
+        }
+    }
+
+    &__body {
+        min-width: 0;
+    }
+
+    &__name {
+        @include cm-serif($cm-font-size-lg, $cm-font-weight-bold);
+
+        margin: 0 0 $cm-space-1;
+    }
+
+    &__regalia {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 $cm-space-2;
+        margin: 0 0 $cm-space-1;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+    }
+
+    &__degree {
+        color: $cm-color-accent-strong;
+        font-weight: $cm-font-weight-bold;
+        white-space: nowrap;
+    }
+
+    &__position {
+        min-width: 0;
+    }
+
+    &__institution {
+        margin: 0 0 $cm-space-1;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+    }
+
+    &__city {
+        display: inline-flex;
+        align-items: center;
+        gap: $cm-space-1-5;
+        margin: 0 0 $cm-space-2;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        letter-spacing: $cm-letter-spacing-wide;
+        line-height: $cm-line-height-snug;
+        text-transform: uppercase;
+
+        &::before {
+            width: 6px;
+            height: 6px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: $cm-color-accent;
+            content: "";
+        }
+    }
+
+    &__bio {
+        margin: 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-relaxed;
+    }
+}

@@ -137,6 +137,77 @@
     gap: $cm-space-4;
 }
 
+.cm-auth-form__demo {
+    display: flex;
+    flex-direction: column;
+    gap: $cm-space-2;
+}
+
+.cm-auth-form__demo-button {
+    display: inline-flex;
+    width: 100%;
+    min-height: $cm-control-height-xl;
+    align-items: center;
+    justify-content: center;
+    gap: $cm-space-2;
+    padding: $cm-space-2 $cm-space-4;
+    border: $cm-border-width solid $cm-color-nmo;
+    border-radius: $cm-radius-sm;
+    background-color: $cm-color-nmo-soft;
+    color: $cm-color-nmo;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-md;
+    font-weight: $cm-font-weight-semibold;
+    line-height: $cm-line-height-tight;
+    cursor: pointer;
+
+    @include cm-transition(background-color, color, border-color);
+
+    &:hover {
+        background-color: $cm-color-nmo;
+        color: $cm-color-ink-inverse;
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.6;
+    }
+}
+
+.cm-auth-form__demo-icon {
+    flex-shrink: 0;
+}
+
+.cm-auth-form__hint--demo {
+    margin: 0;
+    color: $cm-color-ink-secondary;
+    line-height: $cm-line-height-base;
+}
+
+.cm-auth-form__divider {
+    display: flex;
+    align-items: center;
+    gap: $cm-space-3;
+    margin: 0;
+    color: $cm-color-ink-muted;
+    font-size: $cm-font-size-2xs;
+    font-weight: $cm-font-weight-semibold;
+    letter-spacing: $cm-letter-spacing-wide;
+    text-transform: uppercase;
+
+    &::before,
+    &::after {
+        height: $cm-border-width;
+        flex: 1;
+        background-color: $cm-color-rule;
+        content: "";
+    }
+
+    span {
+        flex-shrink: 0;
+    }
+}
+
 .cm-auth-form__field {
     display: flex;
     flex-direction: column;
@@ -251,6 +322,11 @@
     &:hover {
         background-color: $cm-color-accent-strong;
     }
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.65;
+    }
 }
 
 .cm-auth-form__intro {
@@ -266,6 +342,10 @@
     color: $cm-color-nmo;
     font-size: $cm-font-size-sm;
     line-height: $cm-line-height-base;
+
+    &[data-state="error"] {
+        color: $cm-color-accent-strong;
+    }
 }
 
 @keyframes cm-auth-in {

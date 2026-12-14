@@ -1,0 +1,57 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-breadcrumbs — editorial breadcrumb trail
+// =============================================================================
+.cm-breadcrumbs {
+    padding-top: $cm-space-5;
+    color: $cm-color-ink-muted;
+    font-size: $cm-font-size-xs;
+    line-height: $cm-line-height-snug;
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-2;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        display: inline-flex;
+        min-width: 0;
+        max-width: 100%;
+        align-items: center;
+        gap: $cm-space-2;
+
+        & + &::before {
+            flex-shrink: 0;
+            color: $cm-color-rule-strong;
+            content: "/";
+        }
+    }
+
+    &__link {
+        border-bottom: $cm-border-width solid transparent;
+        color: $cm-color-ink-muted;
+        text-decoration: none;
+        white-space: nowrap;
+
+        @include cm-transition(color, border-color);
+
+        &:hover {
+            border-bottom-color: currentColor;
+            color: $cm-color-accent-strong;
+        }
+    }
+
+    &__current {
+        min-width: 0;
+        color: $cm-color-ink;
+        font-weight: $cm-font-weight-semibold;
+        overflow-wrap: anywhere;
+    }
+}

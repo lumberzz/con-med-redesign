@@ -192,7 +192,38 @@
 
 .cm-nav__footer-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: $cm-space-3;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.cm-nav__footer-user {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $cm-space-3;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.cm-nav__footer-profile {
+    border-bottom: $cm-border-width solid $cm-color-accent;
+    color: $cm-color-ink;
+    font-size: $cm-font-size-sm;
+    font-weight: $cm-font-weight-semibold;
+    line-height: $cm-line-height-snug;
+    text-decoration: none;
+
+    @include cm-transition(color);
+
+    &:hover {
+        color: $cm-color-accent;
+    }
 }
 
 .cm-nav__footer-button {

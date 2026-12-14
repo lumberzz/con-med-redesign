@@ -7,7 +7,7 @@
     "buildcss": "sass src/scss/main.scss assets/css/main.css --style=compressed --no-source-map",
     "watchcss": "sass --watch src/scss:assets/css --style=expanded --no-source-map",
     "build": "npm run buildcss",
-    "serve": "php -S localhost:8000"
+    "serve": "php -S localhost:8000 dev-router.php"
   },
   "keywords": [
     "con-med",

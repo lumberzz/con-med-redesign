@@ -1,0 +1,188 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-detail — webinar detail page shell, event header and CSS grid
+// =============================================================================
+.cm-detail {
+    padding-bottom: $cm-space-12;
+
+    @include cm-up(lg) {
+        padding-bottom: $cm-space-16;
+    }
+
+    &__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "video"
+            "booking"
+            "speakers"
+            "program";
+        gap: $cm-space-6;
+        padding-top: $cm-space-6;
+
+        @include cm-up(lg) {
+            grid-template-columns: minmax(0, 1fr) 19rem;
+            grid-template-areas:
+                "video booking"
+                "speakers booking"
+                "program booking";
+            column-gap: $cm-space-8;
+            row-gap: $cm-space-8;
+            align-items: start;
+            padding-top: $cm-space-8;
+        }
+    }
+
+    &__video {
+        grid-area: video;
+        min-width: 0;
+    }
+
+    &__booking {
+        grid-area: booking;
+        min-width: 0;
+
+        @include cm-up(lg) {
+            position: sticky;
+            top: $cm-space-4;
+        }
+    }
+
+    &__speakers {
+        grid-area: speakers;
+        min-width: 0;
+    }
+
+    &__program {
+        grid-area: program;
+        min-width: 0;
+    }
+}
+
+.cm-detail-head {
+    margin-top: $cm-space-5;
+    padding-bottom: $cm-space-6;
+    border-bottom: $cm-border-width solid $cm-color-rule;
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-2 $cm-space-3;
+        margin: 0 0 $cm-space-4;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+    }
+
+    &__type {
+        color: $cm-color-accent-strong;
+    }
+
+    &__sep {
+        color: $cm-color-rule-strong;
+    }
+
+    &__no-nmo {
+        color: $cm-color-ink-muted;
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-3xl);
+
+        max-width: 34ch;
+        margin: 0 0 $cm-space-4;
+    }
+
+    &__lead {
+        max-width: 64ch;
+        margin: 0 0 $cm-space-6;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-lg;
+        line-height: $cm-line-height-relaxed;
+    }
+
+    &__facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: $cm-space-4 $cm-space-6;
+        margin: 0 0 $cm-space-5;
+        padding: $cm-space-4 0;
+        border-top: $cm-border-width solid $cm-color-rule;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+
+        @include cm-up(md) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    &__fact {
+        min-width: 0;
+    }
+
+    &__fact-label {
+        @include cm-meta;
+
+        margin: 0 0 $cm-space-1;
+        color: $cm-color-ink-muted;
+    }
+
+    &__fact-value {
+        display: flex;
+        align-items: center;
+        gap: $cm-space-1-5;
+        margin: 0;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-snug;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__views-icon {
+        flex-shrink: 0;
+        color: $cm-color-ink-muted;
+    }
+
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $cm-space-2;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__tag {
+        display: flex;
+        min-width: 0;
+    }
+
+    &__tag-link {
+        display: inline-flex;
+        min-height: $cm-space-6;
+        align-items: center;
+        padding: $cm-space-1 $cm-space-2;
+        border: $cm-border-width solid $cm-color-rule;
+        border-radius: $cm-radius-sm;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        @include cm-transition(color, border-color);
+
+        &:hover {
+            border-color: $cm-color-accent;
+            color: $cm-color-accent-strong;
+        }
+    }
+}

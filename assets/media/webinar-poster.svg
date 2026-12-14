@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="cm-poster-title cm-poster-desc">
+    <title id="cm-poster-title">Превью демонстрационного видеопотока CON-MED.RU</title>
+    <desc id="cm-poster-desc">Академическая обложка с заголовком «Клинический разбор» и указанием длительности 01:00.</desc>
+    <defs>
+        <linearGradient id="cm-poster-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0c1b31"/>
+            <stop offset="1" stop-color="#1b3558"/>
+        </linearGradient>
+        <pattern id="cm-poster-grid" width="64" height="64" patternUnits="userSpaceOnUse">
+            <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+        </pattern>
+    </defs>
+    <rect width="1280" height="720" fill="url(#cm-poster-bg)"/>
+    <rect width="1280" height="720" fill="url(#cm-poster-grid)"/>
+    <rect x="0" y="0" width="26" height="720" fill="#10233f"/>
+    <rect x="26" y="0" width="8" height="720" fill="#e30d40"/>
+    <circle cx="1100" cy="170" r="150" fill="#e30d40" fill-opacity="0.08"/>
+    <circle cx="1100" cy="170" r="92" fill="none" stroke="#e30d40" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="1100" cy="170" r="46" fill="#e30d40" fill-opacity="0.14"/>
+    <text x="96" y="104" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700">CON-MED<tspan fill="#ff5478">.RU</tspan></text>
+    <text x="96" y="140" fill="#9fb0c7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" letter-spacing="5">ВИДЕОКОНФЕРЕНЦИИ · ДЕМО-ПОТОК</text>
+    <rect x="96" y="230" width="252" height="44" rx="3" fill="#e30d40"/>
+    <text x="116" y="259" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="3">АКАДЕМИЧЕСКИЙ РАЗБОР</text>
+    <text x="96" y="356" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700">Клинический разбор</text>
+    <text x="96" y="426" fill="#dbe4f0" font-family="Georgia, 'Times New Roman', serif" font-size="34">Демонстрационный видеопоток для врачей</text>
+    <rect x="96" y="470" width="86" height="5" fill="#e30d40"/>
+    <text x="96" y="532" fill="#9fb0c7" font-family="Arial, Helvetica, sans-serif" font-size="20">Поминутная программа · таймкоды докладов · НМО</text>
+    <g transform="translate(96 600)">
+        <rect width="180" height="52" rx="3" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/>
+        <circle cx="34" cy="26" r="14" fill="#e30d40"/>
+        <path d="M30 19l11 7-11 7z" fill="#ffffff"/>
+        <text x="62" y="32" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600">01:00 · MP4</text>
+    </g>
+    <text x="1184" y="668" fill="#9fb0c7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" letter-spacing="2" text-anchor="end">CON-MED.RU · 2026</text>
+</svg>

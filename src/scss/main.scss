@@ -26,6 +26,7 @@
 @use "blocks/cm-news-section";
 @use "blocks/cm-news-list";
 @use "blocks/cm-news-item";
+@use "blocks/cm-podcasts-strip";
 @use "blocks/cm-page-head";
 @use "blocks/cm-filter-bar";
 @use "blocks/cm-conferences";
@@ -45,4 +46,18 @@
 @use "blocks/cm-about-requisites";
 @use "blocks/cm-about-contacts";
 @use "blocks/cm-contact-form";
+@use "blocks/cm-breadcrumbs";
+@use "blocks/cm-detail";
+@use "blocks/cm-detail-section-head";
+@use "blocks/cm-video-gate";
+@use "blocks/cm-video-player";
+@use "blocks/cm-detail-booking";
+@use "blocks/cm-speaker-card";
+@use "blocks/cm-program";
+@use "blocks/cm-podcasts";
+@use "blocks/cm-podcast-card";
+@use "blocks/cm-audio-bar";
+@use "blocks/cm-account";
+@use "blocks/cm-account-form";
+@use "blocks/cm-cert-modal";
 @use "blocks/cm-footer";

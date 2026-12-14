@@ -1,0 +1,150 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-detail-booking — participation card in the right-hand column
+// =============================================================================
+.cm-detail-booking {
+    padding: $cm-space-5;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+    background-color: $cm-color-surface-muted;
+
+    @include cm-up(lg) {
+        padding: $cm-space-6;
+    }
+
+    &__eyebrow {
+        @include cm-meta;
+
+        margin: 0 0 $cm-space-2;
+        // Darker crimson: the label sits on the #f5f5f5 card, where the base
+        // accent falls just below AA contrast for 12px text (4.38:1).
+        color: $cm-color-accent-strong;
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-xl);
+
+        margin: 0 0 $cm-space-4;
+    }
+
+    &__facts {
+        margin: 0 0 $cm-space-5;
+        padding: 0;
+    }
+
+    &__fact {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: $cm-space-3 0;
+        border-top: $cm-border-width solid $cm-color-rule;
+    }
+
+    &__fact-label {
+        @include cm-meta;
+
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-2xs;
+    }
+
+    &__fact-value {
+        margin: 0;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-snug;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__button {
+        display: flex;
+        width: 100%;
+        min-height: $cm-control-height-xl;
+        align-items: center;
+        justify-content: center;
+        padding: $cm-space-3 $cm-space-4;
+        border: $cm-border-width solid $cm-color-accent;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-accent;
+        color: $cm-color-ink-inverse;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-align: center;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color, color);
+
+        &:hover {
+            border-color: $cm-color-accent-strong;
+            background-color: $cm-color-accent-strong;
+        }
+
+        &[aria-pressed="true"] {
+            border-color: $cm-color-accent;
+            background-color: $cm-color-surface;
+            color: $cm-color-accent-strong;
+
+            &:hover {
+                background-color: $cm-color-accent-soft;
+            }
+        }
+    }
+
+    &__status {
+        min-height: 1.25rem;
+        margin: $cm-space-3 0 0;
+        color: $cm-color-nmo;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+
+        &[data-state="error"] {
+            color: $cm-color-accent-strong;
+        }
+
+        &[data-state="info"] {
+            color: $cm-color-ink-secondary;
+        }
+
+        &[data-state="success"] {
+            color: $cm-color-nmo;
+        }
+    }
+
+    &__account {
+        display: inline-flex;
+        align-items: center;
+        gap: $cm-space-1-5;
+        margin-top: $cm-space-2;
+        color: $cm-color-link;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-link-hover;
+            text-decoration: underline;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__note {
+        margin: $cm-space-4 0 0;
+        padding-top: $cm-space-3;
+        border-top: $cm-border-width solid $cm-color-rule;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-2xs;
+        line-height: $cm-line-height-base;
+    }
+}

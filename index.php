@@ -114,8 +114,19 @@ foreach ($cmHomeJournalSlugs as $cmJournalSlug) {
 $cmHomeNews = array_slice($data['news'], 0, 6);
 $cmNewsArchiveUrl = 'https://con-med.ru/news/';
 
+// -----------------------------------------------------------------------------
+// Podcasts: the three freshest episodes for the home strip
+// -----------------------------------------------------------------------------
+$cmHomePodcasts = (array) ($data['podcasts'] ?? []);
+usort(
+    $cmHomePodcasts,
+    static fn (array $a, array $b): int => strcmp((string) ($b['published_at'] ?? ''), (string) ($a['published_at'] ?? ''))
+);
+$cmHomePodcasts = array_slice($cmHomePodcasts, 0, 3);
+$cmPodcastCount = count((array) ($data['podcasts'] ?? []));
+
 $pageTitle = 'Медицинский портал для специалистов здравоохранения';
-$pageDescription = 'CON-MED.RU — вебинары и конференции НМО, медицинские журналы и новости для врачей, провизоров и организаторов здравоохранения.';
+$pageDescription = 'CON-MED.RU — вебинары и конференции НМО, медицинские журналы, подкасты и новости для врачей, провизоров и организаторов здравоохранения.';
 
 require __DIR__ . '/includes/head.php';
 require __DIR__ . '/includes/header.php';
@@ -125,6 +136,8 @@ require __DIR__ . '/includes/header.php';
         <?php
         $cmHeroStartsAt = (string) $cmFlagship['starts_at'];
         $cmHeroSpeaker = $cmFlagship['speakers'][0] ?? null;
+        $cmHeroDetailId = (int) ($cmFlagship['detail_id'] ?? 0);
+        $cmHeroHref = $cmHeroDetailId > 0 ? 'webinar-detail.php?id=' . $cmHeroDetailId : 'conferences.php';
         ?>
         <section class="cm-hero" aria-labelledby="cm-hero-title">
             <div class="cm-container cm-hero__inner">
@@ -162,7 +175,7 @@ require __DIR__ . '/includes/header.php';
                     <?php endif; ?>
 
                     <div class="cm-hero__actions">
-                        <button class="cm-hero__cta" type="button" data-cm-auth-open="register">Регистрация на событие</button>
+                        <a class="cm-hero__cta" href="<?= cm_e($cmHeroHref) ?>">Регистрация на событие</a>
                         <a class="cm-hero__secondary" href="conferences.php">
                             Все события
                             <span class="cm-hero__secondary-arrow" aria-hidden="true">→</span>
@@ -185,9 +198,15 @@ require __DIR__ . '/includes/header.php';
 
                         <ol class="cm-hero__events">
                             <?php foreach ($cmHeroEvents as $cmEvent): ?>
-                                <?php $cmEventParts = cm_date_parts((string) $cmEvent['starts_at']); ?>
+                                <?php
+                                $cmEventParts = cm_date_parts((string) $cmEvent['starts_at']);
+                                $cmEventDetailId = (int) ($cmEvent['detail_id'] ?? 0);
+                                $cmEventHref = $cmEventDetailId > 0
+                                    ? 'webinar-detail.php?id=' . $cmEventDetailId
+                                    : 'conferences.php';
+                                ?>
                                 <li class="cm-hero__event">
-                                    <a class="cm-hero__event-link" href="conferences.php">
+                                    <a class="cm-hero__event-link" href="<?= cm_e($cmEventHref) ?>">
                                         <span class="cm-hero__event-date">
                                             <time datetime="<?= cm_e((string) $cmEvent['starts_at']) ?>">
                                                 <?= cm_e($cmEventParts['day'] . ' ' . $cmEventParts['month_short']) ?>
@@ -266,7 +285,7 @@ require __DIR__ . '/includes/header.php';
                             $cmCardEvent = $cmEvent;
                             $cmCardSpecializationName = $cmSpecializationName;
                             $cmCardTagUrl = $cmSpecializationTagUrl;
-                            $cmCardHref = 'conferences.php';
+                            $cmCardHref = 'webinar-detail.php?id=' . (int) $cmEvent['detail_id'];
                             $cmCardAuthMode = '';
                             require __DIR__ . '/includes/webinar-card.php';
                             ?>
@@ -289,7 +308,7 @@ require __DIR__ . '/includes/header.php';
                             $cmCardEvent = $cmEvent;
                             $cmCardSpecializationName = $cmSpecializationName;
                             $cmCardTagUrl = $cmSpecializationTagUrl;
-                            $cmCardHref = 'conferences.php';
+                            $cmCardHref = 'webinar-detail.php?id=' . (int) $cmEvent['detail_id'];
                             $cmCardAuthMode = '';
                             require __DIR__ . '/includes/webinar-card.php';
                             ?>
@@ -358,6 +377,75 @@ require __DIR__ . '/includes/header.php';
             </ul>
         </div>
     </section>
+
+    <?php if ($cmHomePodcasts !== []): ?>
+        <section class="cm-podcasts-strip" aria-labelledby="cm-podcasts-strip-title">
+            <div class="cm-container">
+                <header class="cm-section-head">
+                    <div class="cm-section-head__main">
+                        <p class="cm-section-head__eyebrow">Аудио · <?= $cmPodcastCount ?> выпусков</p>
+                        <h2 class="cm-section-head__title" id="cm-podcasts-strip-title">Медицинские подкасты</h2>
+                    </div>
+                    <a class="cm-section-head__link" href="podcasts.php">
+                        Все подкасты
+                        <span class="cm-section-head__arrow" aria-hidden="true">→</span>
+                    </a>
+                </header>
+
+                <ul class="cm-podcasts-strip__list">
+                    <?php foreach ($cmHomePodcasts as $cmPodcast): ?>
+                        <?php
+                        $cmPodcastSlug = (string) ($cmPodcast['slug'] ?? $cmPodcast['id'] ?? '');
+                        $cmPodcastAudio = cm_safe_href((string) ($cmPodcast['audio'] ?? ''));
+                        $cmPodcastDuration = cm_format_timecode((int) ($cmPodcast['duration_sec'] ?? 0));
+                        $cmPodcastDate = cm_format_date((string) ($cmPodcast['published_at'] ?? ''), 'long');
+                        ?>
+                        <li class="cm-podcasts-strip__item">
+                            <article class="cm-podcasts-strip__card">
+                                <p class="cm-podcasts-strip__meta">
+                                    <span class="cm-podcasts-strip__cycle"><?= cm_e((string) $cmPodcast['cycle']) ?></span>
+                                    <span class="cm-podcasts-strip__sep" aria-hidden="true">·</span>
+                                    <span>Выпуск <?= (int) $cmPodcast['number'] ?></span>
+                                </p>
+                                <h3 class="cm-podcasts-strip__title">
+                                    <a class="cm-podcasts-strip__link" href="podcasts.php#<?= cm_e($cmPodcastSlug) ?>">
+                                        <?= cm_e((string) $cmPodcast['title']) ?>
+                                    </a>
+                                </h3>
+                                <p class="cm-podcasts-strip__host">Ведущий: <?= cm_e((string) $cmPodcast['host']) ?></p>
+                                <div class="cm-podcasts-strip__footer">
+                                    <p class="cm-podcasts-strip__duration">
+                                        <time datetime="<?= cm_e((string) $cmPodcast['published_at']) ?>"><?= cm_e($cmPodcastDate) ?></time>
+                                        <span class="cm-podcasts-strip__sep" aria-hidden="true">·</span>
+                                        <span><?= cm_e($cmPodcastDuration) ?></span>
+                                    </p>
+                                    <button
+                                        class="cm-podcasts-strip__play"
+                                        type="button"
+                                        data-cm-podcast-play="<?= cm_e((string) $cmPodcast['id']) ?>"
+                                        data-cm-audio-src="<?= cm_e($cmPodcastAudio) ?>"
+                                        data-cm-audio-title="<?= cm_e((string) $cmPodcast['title']) ?>"
+                                        data-cm-audio-cycle="<?= cm_e((string) $cmPodcast['cycle'] . ' · выпуск ' . (int) $cmPodcast['number']) ?>"
+                                        data-cm-audio-duration="<?= (int) $cmPodcast['duration_sec'] ?>"
+                                        aria-pressed="false"
+                                    >
+                                        <svg class="cm-podcasts-strip__icon cm-podcasts-strip__icon--play" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                                            <path d="M4.5 3.2l8 4.8-8 4.8V3.2z" fill="currentColor"></path>
+                                        </svg>
+                                        <svg class="cm-podcasts-strip__icon cm-podcasts-strip__icon--pause" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                                            <path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                        </svg>
+                                        <span data-cm-play-label>Слушать выпуск</span>
+                                        <span class="cm-visually-hidden">: <?= cm_e((string) $cmPodcast['title']) ?></span>
+                                    </button>
+                                </div>
+                            </article>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        </section>
+    <?php endif; ?>
 
     <section class="cm-news-section" aria-labelledby="cm-news-title">
         <div class="cm-container">

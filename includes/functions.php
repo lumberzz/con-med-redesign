@@ -316,3 +316,241 @@ function cm_specializations_index(array $specializations): array
 
     return $index;
 }
+
+/**
+ * Format a duration/timestamp in seconds as m:ss (e.g. 18 → «0:18», 60 → «1:00»).
+ */
+function cm_format_timecode(int $seconds): string
+{
+    $seconds = max(0, $seconds);
+
+    return sprintf('%d:%02d', intdiv($seconds, 60), $seconds % 60);
+}
+
+/**
+ * Two-letter monogram from a Russian full name without mbstring.
+ * «Лебедева Ольга Сергеевна» → «ЛО».
+ */
+function cm_initials(string $name): string
+{
+    $parts = preg_split('/\s+/u', trim($name), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    $map = [
+        'а' => 'А', 'б' => 'Б', 'в' => 'В', 'г' => 'Г', 'д' => 'Д', 'е' => 'Е', 'ё' => 'Ё',
+        'ж' => 'Ж', 'з' => 'З', 'и' => 'И', 'й' => 'Й', 'к' => 'К', 'л' => 'Л', 'м' => 'М',
+        'н' => 'Н', 'о' => 'О', 'п' => 'П', 'р' => 'Р', 'с' => 'С', 'т' => 'Т', 'у' => 'У',
+        'ф' => 'Ф', 'х' => 'Х', 'ц' => 'Ц', 'ч' => 'Ч', 'ш' => 'Ш', 'щ' => 'Щ', 'ъ' => 'Ъ',
+        'ы' => 'Ы', 'ь' => 'Ь', 'э' => 'Э', 'ю' => 'Ю', 'я' => 'Я',
+    ];
+    $initials = '';
+
+    foreach (array_slice($parts, 0, 2) as $part) {
+        if (preg_match('/^./u', $part, $match) !== 1) {
+            continue;
+        }
+
+        $first = $match[0];
+        $initials .= $map[$first] ?? strtoupper($first);
+    }
+
+    return $initials;
+}
+
+/**
+ * Find an event by its numeric public detail id (webinar-detail.php?id=…).
+ *
+ * @param array<int, array<string, mixed>> $events
+ * @return array<string, mixed>|null
+ */
+function cm_find_event_by_detail_id(array $events, int $detailId): ?array
+{
+    if ($detailId <= 0) {
+        return null;
+    }
+
+    foreach ($events as $event) {
+        if ((int) ($event['detail_id'] ?? 0) === $detailId) {
+            return $event;
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Default five-step programme for events without a hand-written scenario.
+ *
+ * @param array<string, mixed> $event
+ * @param array<int, array<string, mixed>> $lecturers
+ * @return array<int, array<string, mixed>>
+ */
+function cm_default_program(array $event, array $lecturers): array
+{
+    $duration = max(45, (int) ($event['duration_min'] ?? 90));
+    $fractions = [0.0, 0.2, 0.5, 0.72, 0.9];
+    $chapters = [0, 14, 29, 44, 54];
+    $hasNmo = !empty($event['nmo']);
+    $titles = [
+        'Введение. Постановка клинической проблемы',
+        'Ключевые данные и современные рекомендации',
+        'Клинический разбор: алгоритм принятия решений',
+        'Особые группы пациентов и междисциплинарный подход',
+        $hasNmo ? 'Ответы на вопросы. Итоги и тестовый контроль НМО' : 'Ответы на вопросы. Итоги вебинара',
+    ];
+
+    $names = [];
+
+    foreach ($lecturers as $lecturer) {
+        if (!empty($lecturer['name'])) {
+            $names[] = (string) $lecturer['name'];
+        }
+    }
+
+    if ($names === []) {
+        $names[] = 'Спикер CON-MED.RU';
+    }
+
+    $lead = $names[0];
+    $second = $names[1] ?? $lead;
+    $program = [];
+
+    foreach ($titles as $index => $title) {
+        $speakers = match ($index) {
+            0, 1 => [$lead],
+            2 => [$second],
+            3 => count($names) > 1 ? [$second, $lead] : [$lead],
+            default => count($names) > 1 ? [$lead, $second] : [$lead],
+        };
+
+        $program[] = [
+            'offset_min' => (int) round($duration * $fractions[$index]),
+            'start_sec' => $chapters[$index],
+            'title' => $title,
+            'speakers' => $speakers,
+        ];
+    }
+
+    return $program;
+}
+
+/**
+ * Full scenario of an event: lecturers with regalia, timed programme,
+ * publication date, view counter and demo video stream.
+ *
+ * @param array<string, mixed> $data
+ * @param array<string, mixed> $event
+ * @return array{
+ *     event: array<string, mixed>,
+ *     lecturers: array<int, array<string, mixed>>,
+ *     program: array<int, array<string, mixed>>,
+ *     video: array<string, mixed>,
+ *     published_at: string,
+ *     views: int
+ * }
+ */
+function cm_webinar_detail(array $data, array $event): array
+{
+    $eventId = (string) ($event['id'] ?? '');
+    $detail = (array) ($data['webinar_details'][$eventId] ?? []);
+    $profiles = (array) ($data['speaker_profiles'] ?? []);
+    $video = (array) ($data['video_demo'] ?? []);
+
+    if (empty($video['src'])) {
+        $video = [
+            'src' => 'assets/media/webinar-demo.mp4',
+            'poster' => 'assets/media/webinar-poster.svg',
+            'mime' => 'video/mp4',
+            'duration_sec' => 60,
+            'duration_label' => '01:00',
+        ];
+    }
+
+    $lecturers = [];
+
+    foreach ((array) ($event['speakers'] ?? []) as $speaker) {
+        $name = (string) ($speaker['name'] ?? '');
+
+        if ($name === '') {
+            continue;
+        }
+
+        $profile = (array) ($profiles[$name] ?? []);
+
+        $lecturers[] = [
+            'name' => $name,
+            'initials' => cm_initials($name),
+            'degree' => (string) ($profile['degree'] ?? ''),
+            'position' => (string) ($profile['position'] ?? ($speaker['credentials'] ?? '')),
+            'institution' => (string) ($profile['institution'] ?? ''),
+            'city' => (string) ($profile['city'] ?? ''),
+            'bio' => (string) ($profile['bio'] ?? ''),
+            'credentials' => (string) ($speaker['credentials'] ?? ''),
+        ];
+    }
+
+    $timezone = new DateTimeZone('Europe/Moscow');
+    $startsAt = new DateTimeImmutable((string) ($event['starts_at'] ?? 'now'), $timezone);
+    $source = (array) ($detail['program'] ?? []);
+
+    if ($source === []) {
+        $source = cm_default_program($event, $lecturers);
+    }
+
+    $program = [];
+    $count = count($source);
+    $totalDuration = max(1, (int) ($event['duration_min'] ?? 90));
+
+    foreach ($source as $index => $item) {
+        $offset = max(0, (int) ($item['offset_min'] ?? 0));
+        $nextOffset = $index + 1 < $count
+            ? max($offset + 1, (int) ($source[$index + 1]['offset_min'] ?? ($offset + 1)))
+            : max($offset + 1, $totalDuration);
+        $speakerNames = array_values(array_filter(array_map('strval', (array) ($item['speakers'] ?? []))));
+        $startSec = max(0, (int) ($item['start_sec'] ?? 0));
+
+        $program[] = [
+            'offset_min' => $offset,
+            'time' => $startsAt->modify('+' . $offset . ' minutes')->format('H:i'),
+            'duration_min' => $nextOffset - $offset,
+            'start_sec' => $startSec,
+            'timecode' => cm_format_timecode($startSec),
+            'title' => (string) ($item['title'] ?? ''),
+            'speakers' => $speakerNames,
+            'speaker_line' => implode(', ', $speakerNames),
+        ];
+    }
+
+    $publishedAt = (string) ($detail['published_at'] ?? '');
+
+    if ($publishedAt === '') {
+        $publishedAt = $startsAt->modify('-7 days')->format('Y-m-d');
+    }
+
+    return [
+        'event' => $event,
+        'lecturers' => $lecturers,
+        'program' => $program,
+        'video' => $video,
+        'published_at' => $publishedAt,
+        'views' => (int) ($event['views'] ?? 0),
+    ];
+}
+
+/**
+ * Encode data for a non-executable <script type="application/json"> island.
+ * HEX flags make the payload safe inside HTML and CSP-friendly (no inline JS).
+ *
+ * @param array<string, mixed> $value
+ */
+function cm_json(array $value): string
+{
+    return (string) json_encode(
+        $value,
+        JSON_UNESCAPED_UNICODE
+        | JSON_UNESCAPED_SLASHES
+        | JSON_HEX_TAG
+        | JSON_HEX_AMP
+        | JSON_HEX_APOS
+        | JSON_HEX_QUOT
+        | JSON_THROW_ON_ERROR
+    );
+}

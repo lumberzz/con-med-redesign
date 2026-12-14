@@ -1,0 +1,52 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-video-player — unlocked native HTML5 player on webinar-detail.php
+// =============================================================================
+.cm-video-player {
+    border: $cm-border-width solid $cm-color-rule;
+    border-top: $cm-border-width-strong solid $cm-color-nmo;
+    background-color: $cm-color-surface;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__frame {
+        background-color: #000000;
+    }
+
+    &__video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background-color: #000000;
+    }
+
+    &__bar {
+        display: flex;
+        flex-direction: column;
+        gap: $cm-space-1;
+        padding: $cm-space-3 $cm-space-4;
+        border-top: $cm-border-width solid $cm-color-rule;
+    }
+
+    &__status {
+        display: inline-flex;
+        align-items: center;
+        gap: $cm-space-2;
+        margin: 0;
+        color: $cm-color-nmo;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+    }
+
+    &__note {
+        margin: 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-base;
+    }
+}
