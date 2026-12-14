@@ -1,0 +1,64 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-about-requisites — legal details of the organisation
+// =============================================================================
+.cm-about-requisites {
+    margin: $cm-space-6 0 0;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+
+    &__row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: $cm-space-1;
+        padding-block: $cm-space-3;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+
+        @include cm-up(sm) {
+            grid-template-columns: 11.5rem minmax(0, 1fr);
+            gap: $cm-space-4;
+            align-items: baseline;
+        }
+    }
+
+    &__label {
+        color: $cm-color-ink-muted;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+    }
+
+    &__value {
+        margin: 0;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-md;
+        line-height: $cm-line-height-base;
+        overflow-wrap: anywhere;
+
+        &--numeric {
+            letter-spacing: $cm-letter-spacing-wide;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    &__link {
+        display: inline-flex;
+        min-height: $cm-space-6;
+        align-items: center;
+        color: $cm-color-accent;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent-strong;
+            text-decoration: underline;
+        }
+    }
+}

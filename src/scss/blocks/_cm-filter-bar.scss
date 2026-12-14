@@ -1,0 +1,321 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-filter-bar — status tabs and combined filters of the archive
+// =============================================================================
+.cm-filter-bar {
+    margin: 0 0 $cm-space-4;
+
+    // -------------------------------------------------------------------------
+    // Status tabs
+    // -------------------------------------------------------------------------
+    &__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $cm-space-6;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+    }
+
+    &__tab {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: baseline;
+        gap: $cm-space-2;
+        margin-bottom: -$cm-border-width;
+        padding: $cm-space-3 0;
+        border: 0;
+        border-bottom: $cm-border-width-strong solid transparent;
+        background: none;
+        color: $cm-color-ink-muted;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(color, border-color);
+
+        &:hover {
+            color: $cm-color-ink;
+        }
+
+        &[aria-selected="true"] {
+            border-bottom-color: $cm-color-accent;
+            color: $cm-color-ink;
+        }
+    }
+
+    &__tab-count {
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-regular;
+        letter-spacing: $cm-letter-spacing-normal;
+        font-variant-numeric: tabular-nums;
+
+        @include cm-transition(color);
+    }
+
+    &__tab[aria-selected="true"] &__tab-count {
+        color: $cm-color-accent;
+    }
+
+    // -------------------------------------------------------------------------
+    // Fields: specialization select + live search
+    // -------------------------------------------------------------------------
+    &__controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: $cm-space-4;
+        margin-top: $cm-space-5;
+
+        @include cm-up(md) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+            align-items: end;
+            gap: $cm-space-5 $cm-space-6;
+        }
+    }
+
+    &__field {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: $cm-space-2;
+    }
+
+    &__label {
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+    }
+
+    &__select-wrap {
+        position: relative;
+    }
+
+    &__select {
+        width: 100%;
+        height: $cm-control-height-lg;
+        padding: 0 $cm-space-10 0 $cm-space-3;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        appearance: none;
+        background-color: $cm-color-surface;
+        color: $cm-color-ink;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-md;
+        line-height: $cm-line-height-base;
+        text-overflow: ellipsis;
+        cursor: pointer;
+
+        @include cm-transition(border-color);
+
+        &:hover {
+            border-color: $cm-color-ink-muted;
+        }
+
+        &:focus-visible {
+            border-color: $cm-color-focus;
+        }
+    }
+
+    &__select-icon {
+        position: absolute;
+        top: 50%;
+        right: $cm-space-3;
+        width: $cm-icon-size-sm;
+        height: $cm-icon-size-sm;
+        color: $cm-color-ink-muted;
+        pointer-events: none;
+        transform: translateY(-50%);
+    }
+
+    &__search {
+        position: relative;
+    }
+
+    &__search-icon {
+        position: absolute;
+        top: 50%;
+        left: $cm-space-3;
+        width: 1.125rem;
+        height: 1.125rem;
+        color: $cm-color-ink-muted;
+        pointer-events: none;
+        transform: translateY(-50%);
+    }
+
+    &__input {
+        width: 100%;
+        height: $cm-control-height-lg;
+        padding: 0 $cm-space-12 0 $cm-space-10;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-ink;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-md;
+        line-height: $cm-line-height-base;
+
+        @include cm-transition(border-color);
+
+        &::placeholder {
+            color: $cm-color-ink-muted;
+            opacity: 1;
+        }
+
+        &:hover {
+            border-color: $cm-color-ink-muted;
+        }
+
+        &:focus-visible {
+            border-color: $cm-color-focus;
+        }
+
+        // The custom clear button replaces the native WebKit affordance.
+        &::-webkit-search-cancel-button,
+        &::-webkit-search-decoration {
+            appearance: none;
+        }
+    }
+
+    &__search-clear {
+        position: absolute;
+        top: 50%;
+        right: $cm-space-1;
+        display: inline-flex;
+        width: $cm-control-height-md;
+        height: $cm-control-height-md;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: $cm-radius-sm;
+        background: none;
+        color: $cm-color-ink-muted;
+        cursor: pointer;
+        transform: translateY(-50%);
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-ink;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // НМО toggle + reset
+    // -------------------------------------------------------------------------
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $cm-space-3 $cm-space-4;
+        margin-top: $cm-space-5;
+        padding-top: $cm-space-4;
+        border-top: $cm-border-width solid $cm-color-rule;
+    }
+
+    &__actions-main {
+        display: flex;
+        min-width: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-2 $cm-space-4;
+    }
+
+    &__toggle {
+        display: inline-flex;
+        min-height: $cm-control-height-md;
+        align-items: center;
+        gap: $cm-space-2;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-snug;
+        cursor: pointer;
+    }
+
+    &__checkbox {
+        width: 1.125rem;
+        height: 1.125rem;
+        flex-shrink: 0;
+        margin: 0;
+        accent-color: $cm-color-nmo;
+        cursor: pointer;
+    }
+
+    // Removable chip for the event-type filter (?type=lecture from the menu).
+    &__chip {
+        display: inline-flex;
+        min-height: $cm-control-height-sm;
+        align-items: center;
+        gap: $cm-space-2;
+        padding: $cm-space-1 $cm-space-3;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-ink;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(color, border-color, background-color);
+
+        &:hover {
+            border-color: $cm-color-ink;
+            background-color: $cm-color-surface-muted;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__chip-icon {
+        width: 0.75rem;
+        height: 0.75rem;
+        color: $cm-color-ink-muted;
+    }
+
+    &__reset {
+        display: inline-flex;
+        min-height: $cm-control-height-md;
+        align-items: center;
+        justify-content: center;
+        padding: $cm-space-2 $cm-space-4;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-ink;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(color, border-color, background-color);
+
+        &:hover {
+            border-color: $cm-color-ink;
+            background-color: $cm-color-ink;
+            color: $cm-color-ink-inverse;
+        }
+    }
+}

@@ -1,0 +1,350 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-contact-form — feedback form with validation and success state
+// =============================================================================
+.cm-contact-form {
+    margin-top: $cm-space-8;
+    padding-top: $cm-space-6;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+
+    &__form {
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__head {
+        margin-bottom: $cm-space-5;
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-xl);
+
+        margin: 0 0 $cm-space-2;
+    }
+
+    &__note {
+        margin: 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+    }
+
+    &__required {
+        color: $cm-color-accent-strong;
+        font-weight: $cm-font-weight-bold;
+    }
+
+    &__summary {
+        margin: 0 0 $cm-space-5;
+        padding: $cm-space-3 $cm-space-4;
+        border-left: $cm-border-width-strong solid $cm-color-accent;
+        background-color: $cm-color-accent-soft;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-base;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__field {
+        min-width: 0;
+        margin-bottom: $cm-space-5;
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0 $cm-space-4;
+
+        @include cm-up(sm) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    &__label-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: $cm-space-3;
+        margin-bottom: $cm-space-2;
+    }
+
+    &__label {
+        display: block;
+        margin-bottom: $cm-space-2;
+        color: $cm-color-ink-secondary;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+    }
+
+    &__label-row &__label {
+        margin-bottom: 0;
+    }
+
+    &__counter {
+        flex-shrink: 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-snug;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__select-wrap {
+        position: relative;
+    }
+
+    &__select,
+    &__input,
+    &__textarea {
+        width: 100%;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-ink;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-md;
+        line-height: $cm-line-height-base;
+
+        @include cm-transition(border-color);
+
+        &::placeholder {
+            color: $cm-color-ink-muted;
+            opacity: 1;
+        }
+
+        &:hover {
+            border-color: $cm-color-ink-muted;
+        }
+
+        &:focus-visible {
+            border-color: $cm-color-focus;
+        }
+
+        &[aria-invalid="true"] {
+            border-color: $cm-color-accent;
+            box-shadow: inset 0 0 0 1px $cm-color-accent;
+        }
+    }
+
+    &__select {
+        height: $cm-control-height-lg;
+        padding: 0 $cm-space-10 0 $cm-space-3;
+        appearance: none;
+        cursor: pointer;
+    }
+
+    &__select-icon {
+        position: absolute;
+        top: 50%;
+        right: $cm-space-3;
+        width: $cm-icon-size-sm;
+        height: $cm-icon-size-sm;
+        color: $cm-color-ink-muted;
+        pointer-events: none;
+        transform: translateY(-50%);
+    }
+
+    &__input {
+        height: $cm-control-height-lg;
+        padding: 0 $cm-space-3;
+    }
+
+    &__textarea {
+        min-height: 9.5rem;
+        padding: $cm-space-3;
+        resize: vertical;
+    }
+
+    &__error {
+        margin: $cm-space-2 0 0;
+        color: $cm-color-accent-strong;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-snug;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__consent {
+        margin-bottom: $cm-space-6;
+    }
+
+    &__consent--invalid &__checkbox {
+        outline: 2px solid $cm-color-accent;
+        outline-offset: 2px;
+    }
+
+    &__check {
+        display: flex;
+        align-items: flex-start;
+        gap: $cm-space-2;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+        cursor: pointer;
+    }
+
+    &__checkbox {
+        width: 1.125rem;
+        height: 1.125rem;
+        flex-shrink: 0;
+        margin: 0.125rem 0 0;
+        accent-color: $cm-color-nmo;
+        cursor: pointer;
+    }
+
+    &__check-link {
+        color: $cm-color-accent;
+        font-weight: $cm-font-weight-semibold;
+        text-decoration: underline;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent-strong;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-4;
+    }
+
+    &__submit {
+        display: inline-flex;
+        min-height: $cm-control-height-xl;
+        align-items: center;
+        justify-content: center;
+        gap: $cm-space-1-5;
+        padding: $cm-space-2 $cm-space-6;
+        border: $cm-border-width solid $cm-color-accent;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-accent;
+        color: $cm-color-ink-inverse;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color, color);
+
+        &:hover {
+            border-color: $cm-color-accent-strong;
+            background-color: $cm-color-accent-strong;
+            color: $cm-color-ink-inverse;
+        }
+    }
+
+    &__submit-arrow {
+        display: inline-block;
+
+        @include cm-transition(transform);
+    }
+
+    &__submit:hover &__submit-arrow {
+        transform: translateX($cm-space-1);
+    }
+
+    // -------------------------------------------------------------------------
+    // Success state
+    // -------------------------------------------------------------------------
+    &__success {
+        padding: $cm-space-6 $cm-space-5;
+        border-top: $cm-border-width-strong solid $cm-color-ink;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface-muted;
+
+        &[hidden] {
+            display: none;
+        }
+
+        @include cm-up(md) {
+            padding: $cm-space-8;
+        }
+    }
+
+    &__success-icon {
+        display: inline-flex;
+        width: 2.75rem;
+        height: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: $cm-space-4;
+        border-radius: 50%;
+        background-color: $cm-color-nmo-soft;
+        color: $cm-color-nmo;
+    }
+
+    &__success-title {
+        @include cm-serif($cm-font-size-xl);
+
+        margin: 0 0 $cm-space-3;
+        outline-offset: 4px;
+    }
+
+    &__success-text {
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-base;
+        line-height: $cm-line-height-relaxed;
+    }
+
+    &__success-ref {
+        margin: 0 0 $cm-space-5;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-snug;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__again {
+        display: inline-flex;
+        min-height: $cm-control-height-md;
+        align-items: center;
+        justify-content: center;
+        padding: $cm-space-2 $cm-space-4;
+        border: $cm-border-width solid $cm-color-rule-strong;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface;
+        color: $cm-color-ink;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(color, border-color, background-color);
+
+        &:hover {
+            border-color: $cm-color-ink;
+            background-color: $cm-color-ink;
+            color: $cm-color-ink-inverse;
+        }
+    }
+
+    &__success-note {
+        margin: $cm-space-4 0 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-base;
+    }
+}

@@ -1,0 +1,91 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-about-pillars — key directions of the portal
+// =============================================================================
+.cm-about-pillars {
+    margin: $cm-space-5 0 0;
+    padding: 0;
+    list-style: none;
+
+    &__item {
+        display: grid;
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        gap: $cm-space-3;
+        padding-block: $cm-space-5;
+        border-top: $cm-border-width solid $cm-color-rule;
+
+        &:first-child {
+            border-top: $cm-border-width-strong solid $cm-color-ink;
+        }
+
+        &:last-child {
+            border-bottom: $cm-border-width solid $cm-color-rule;
+        }
+    }
+
+    &__index {
+        padding-top: $cm-space-1;
+        color: $cm-color-accent;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__body {
+        min-width: 0;
+    }
+
+    &__title {
+        margin: 0 0 $cm-space-2;
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-lg;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: anywhere;
+    }
+
+    &__text {
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-md;
+        line-height: $cm-line-height-relaxed;
+    }
+
+    &__link {
+        display: inline-flex;
+        min-height: $cm-space-6;
+        align-items: center;
+        gap: $cm-space-1-5;
+        color: $cm-color-accent;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent-strong;
+            text-decoration: underline;
+        }
+    }
+
+    &__arrow {
+        display: inline-block;
+
+        @include cm-transition(transform);
+    }
+
+    &__link:hover &__arrow {
+        transform: translateX($cm-space-1);
+    }
+}

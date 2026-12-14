@@ -1,0 +1,161 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-journal-tile — typographic journal cover + issue metadata
+// =============================================================================
+.cm-journal-tile {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+
+    &__cover {
+        display: flex;
+        aspect-ratio: 3 / 4;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: $cm-space-4;
+        overflow: hidden;
+        border-radius: $cm-radius-sm;
+        box-shadow: $cm-shadow-cover;
+        color: $cm-color-ink-inverse;
+
+        @include cm-transition(box-shadow);
+
+        &--burgundy {
+            background-color: $cm-color-cover-burgundy;
+        }
+
+        &--forest {
+            background-color: $cm-color-cover-forest;
+        }
+
+        &--sand {
+            background-color: $cm-color-cover-sand;
+            color: $cm-color-ink;
+        }
+
+        &--navy {
+            background-color: $cm-color-cover-navy;
+        }
+
+        &--slate {
+            background-color: $cm-color-cover-slate;
+        }
+
+        &--teal {
+            background-color: $cm-color-cover-teal;
+        }
+
+        &--plum {
+            background-color: $cm-color-cover-plum;
+        }
+    }
+
+    &__cover-brand {
+        padding-bottom: $cm-space-3;
+        border-bottom: $cm-border-width solid currentColor;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wider;
+        opacity: 0.78;
+    }
+
+    &__cover-title {
+        display: flex;
+        flex-direction: column;
+        gap: $cm-space-1;
+        font-family: $cm-font-serif;
+        font-size: clamp(1.05rem, 0.6vw + 0.85rem, 1.5rem);
+        font-weight: $cm-font-weight-regular;
+        line-height: 1.08;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: anywhere;
+    }
+
+    &__cover-footer {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: $cm-space-2;
+        padding-top: $cm-space-3;
+        border-top: $cm-border-width solid currentColor;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: $cm-space-2;
+        padding-top: $cm-space-4;
+    }
+
+    &__meta {
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__title {
+        margin: 0;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-lg;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: anywhere;
+    }
+
+    &__link {
+        color: $cm-color-ink;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent;
+            text-decoration: underline;
+        }
+    }
+
+    &__issue {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 $cm-space-2;
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__sep {
+        color: $cm-color-rule-strong;
+    }
+
+    &__date {
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-base;
+    }
+
+    @media (hover: hover) {
+        &:hover &__cover {
+            box-shadow: $cm-shadow-cover-hover;
+        }
+    }
+}

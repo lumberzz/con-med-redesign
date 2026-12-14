@@ -1,0 +1,183 @@
+// =============================================================================
+// CON-MED.RU — design tokens.
+//
+// Source: computed styles measured on The Lancet reference pages
+//   • https://www.thelancet.com/                     (archived 2025-01-02)
+//   • https://www.thelancet.com/journals/lancet/home (archived 2025-09-09)
+//   • https://www.thelancet.com/journals/lanhae/home (archived 2026-05-19)
+// at a 1440px viewport, plus the 320–1920 responsive sweep.
+//
+// The Lancet renders every UI string in Source Sans Pro. Its web palette is
+// therefore stark white / grey with the crimson brand accent and a blue link
+// colour. The serif face is retained here as the editorial display voice of
+// the portal (print-journal character), not as a copy of the Lancet web UI.
+//
+// Semantic names are stable. Colour, type, spacing, border and radius values
+// belong in this file; blocks consume the tokens instead of raw values.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Colour — extracted from the reference
+// -----------------------------------------------------------------------------
+$cm-color-ink: #000000; // document headings
+$cm-color-ink-secondary: #333333; // article copy
+$cm-color-ink-muted: #727272; // metadata, captions, legal
+$cm-color-ink-inverse: #ffffff;
+
+$cm-color-paper: #ffffff; // page background
+$cm-color-surface: #ffffff; // cards and panels
+$cm-color-surface-muted: #f5f5f5; // navigation / section bands
+$cm-color-surface-subtle: #f1f3f4; // alternating rows
+
+$cm-color-accent: #e30d40; // Lancet crimson
+$cm-color-accent-strong: #b60a33; // hover / pressed
+$cm-color-accent-soft: #fce8ed; // tinted callouts
+
+$cm-color-nmo: #0f6b5c; // functional НМО marker (not in the reference)
+$cm-color-nmo-soft: #e3f1ee;
+
+$cm-color-link: #00549e; // measured link blue
+$cm-color-link-hover: #004480; // measured dark navy
+$cm-color-rule: #e4e4e4; // hairline
+$cm-color-rule-strong: #bdbdbd; // section divider
+$cm-color-focus: #00549e;
+$cm-color-highlight: #fff9a9; // measured text highlight
+
+// Journal cover palette — typographic covers of MED-LIBRARY editions.
+$cm-color-cover-burgundy: #6a1b2a;
+$cm-color-cover-forest: #214c3f;
+$cm-color-cover-sand: #c4a566;
+$cm-color-cover-navy: #1b3558;
+$cm-color-cover-slate: #3c4854;
+$cm-color-cover-teal: #155e6b;
+$cm-color-cover-plum: #5c2b4f;
+
+// Overlays — shared by the mobile drawer and auth dialog.
+$cm-color-scrim: rgb(0 0 0 / 45%);
+$cm-color-scrim-strong: rgb(0 0 0 / 55%);
+$cm-shadow-dropdown: 0 18px 32px rgb(0 0 0 / 8%);
+$cm-shadow-drawer: 0 0 40px rgb(0 0 0 / 18%);
+$cm-shadow-modal: 0 24px 64px rgb(0 0 0 / 24%);
+$cm-shadow-cover: 0 10px 24px rgb(0 0 0 / 12%);
+$cm-shadow-cover-hover: 0 18px 32px rgb(0 0 0 / 16%);
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+// Lancet webfont: Source Sans Pro (40/16px, 400). Source Sans 3 is the same
+// family with full Cyrillic coverage and is the closest possible match.
+$cm-font-serif: "PT Serif", Georgia, "Times New Roman", serif;
+$cm-font-sans: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$cm-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+// Scale mirrors measured values: 12 / 14 / 16 / 18 / 24 / 30 / 42 px.
+$cm-font-size-3xs: 0.5625rem; // 9px — logo descriptor
+$cm-font-size-2xs: 0.6875rem; // 11px — legal microcopy
+$cm-font-size-xs: 0.75rem; // 12px — metadata, labels
+$cm-font-size-sm: 0.875rem; // 14px — secondary copy
+$cm-font-size-md: 0.9375rem; // 15px — links, controls
+$cm-font-size-base: 1rem; // 16px — body
+$cm-font-size-lg: 1.125rem; // 18px — article titles
+$cm-font-size-xl: 1.5rem; // 24px — h2
+$cm-font-size-2xl: 1.875rem; // 30px — section heading
+$cm-font-size-3xl: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem); // 28 → 40px
+$cm-font-size-4xl: clamp(2rem, 1.55rem + 2.2vw, 3.5rem); // 32 → 56px
+
+$cm-font-weight-light: 300; // measured display weight
+$cm-font-weight-regular: 400;
+$cm-font-weight-medium: 500;
+$cm-font-weight-semibold: 600;
+$cm-font-weight-bold: 700;
+
+// Measured ratios: 16/22.4 = 1.4, 24/33.6 = 1.4, 42/58 = 1.38, 16/24 = 1.5.
+$cm-line-height-none: 1;
+$cm-line-height-tight: 1.15;
+$cm-line-height-compact: 1.2;
+$cm-line-height-snug: 1.375;
+$cm-line-height-base: 1.4;
+$cm-line-height-relaxed: 1.5;
+
+$cm-letter-spacing-tight: -0.01em;
+$cm-letter-spacing-normal: 0;
+$cm-letter-spacing-wide: 0.04em;
+$cm-letter-spacing-wider: 0.08em;
+
+// -----------------------------------------------------------------------------
+// Spacing — 4px base scale (measured rhythm: 4/8/16/24/30/40)
+// -----------------------------------------------------------------------------
+$cm-space-1: 0.25rem;
+$cm-space-1-5: 0.375rem; // 6px — optical gap in compact controls
+$cm-space-2: 0.5rem;
+$cm-space-3: 0.75rem;
+$cm-space-4: 1rem;
+$cm-space-5: 1.25rem;
+$cm-space-6: 1.5rem;
+$cm-space-8: 2rem;
+$cm-space-10: 2.5rem;
+$cm-space-12: 3rem;
+$cm-space-16: 4rem;
+$cm-space-20: 5rem;
+$cm-space-24: 6rem;
+
+// -----------------------------------------------------------------------------
+// Layout — measured 1200–1232px container, 1px rules, 5px corners
+// -----------------------------------------------------------------------------
+$cm-container-max-width: 77rem; // 1232px
+$cm-container-padding: $cm-space-4;
+$cm-container-padding-md: $cm-space-6;
+$cm-container-padding-lg: $cm-space-8;
+
+$cm-reading-measure: 68ch;
+$cm-measure-narrow: 32ch;
+$cm-border-width: 1px;
+$cm-border-width-strong: 2px;
+$cm-radius-none: 0;
+$cm-radius-sm: 2px;
+$cm-radius-md: 5px; // measured corner radius
+
+// Component dimensions — kept here so block files hold no magic sizes.
+$cm-control-height-sm: 2.25rem; // 36px — utility bar, search, compact icon buttons
+$cm-control-height-md: 2.5rem; // 40px — icon buttons, modal close
+$cm-control-height-lg: 2.75rem; // 44px — form fields
+$cm-control-height-xl: 2.875rem; // 46px — primary submit
+$cm-icon-size-sm: 1rem;
+$cm-icon-size-md: 1.25rem;
+$cm-logo-size: 1.375rem;
+$cm-logo-size-lg: 1.625rem;
+$cm-logo-tagline-size: $cm-font-size-3xs;
+$cm-burger-width: 20px;
+$cm-burger-height: 14px;
+$cm-burger-line: 1.5px;
+$cm-header-utility-height: $cm-control-height-sm;
+$cm-header-main-height: 4rem;
+$cm-header-main-height-lg: 4.75rem;
+$cm-drawer-width: 24rem;
+$cm-search-width: 13rem;
+$cm-modal-width: 30rem;
+
+// -----------------------------------------------------------------------------
+// Motion & layers
+// -----------------------------------------------------------------------------
+$cm-duration-fast: 140ms;
+$cm-duration-base: 220ms;
+$cm-easing: ease;
+$cm-transition-fast: $cm-duration-fast $cm-easing;
+$cm-transition-base: $cm-duration-base $cm-easing;
+
+$cm-z-index-panel: 10;
+$cm-z-index-panel-secondary: 9;
+$cm-z-index-dropdown: 100;
+$cm-z-index-overlay: 500;
+$cm-z-index-modal: 600;
+
+// -----------------------------------------------------------------------------
+// Breakpoints — mobile-first, 320px … 1920px
+// -----------------------------------------------------------------------------
+$cm-breakpoints: (
+    "sm": 30rem,   // 480px
+    "md": 48rem,   // 768px
+    "lg": 62rem,   // 992px
+    "xl": 75rem,   // 1200px
+    "2xl": 90rem,  // 1440px
+    "3xl": 120rem, // 1920px
+);

@@ -1,0 +1,315 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-hero — flagship event + compact upcoming events
+// =============================================================================
+.cm-hero {
+    border-bottom: $cm-border-width solid $cm-color-rule;
+    background-color: $cm-color-surface;
+
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: $cm-space-8;
+
+        @include cm-up(md) {
+            padding-block: $cm-space-10;
+        }
+
+        @include cm-up(lg) {
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+            padding-block: $cm-space-12;
+        }
+    }
+
+    &__lead {
+        min-width: 0;
+        padding-bottom: $cm-space-8;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+
+        @include cm-up(lg) {
+            padding-right: $cm-space-10;
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    &__eyebrow {
+        @include cm-meta;
+
+        display: inline-flex;
+        align-items: center;
+        gap: $cm-space-2;
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-accent;
+
+        &::before {
+            width: $cm-space-6;
+            height: $cm-border-width;
+            background-color: $cm-color-accent;
+            content: "";
+        }
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-2 $cm-space-3;
+        margin: 0 0 $cm-space-4;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+    }
+
+    &__datetime {
+        color: $cm-color-ink-secondary;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__meta-sep {
+        color: $cm-color-rule-strong;
+
+        // Below the tablet breakpoint metadata wraps; a leading separator
+        // dot at the start of a line reads as a typo, so it is removed.
+        @include cm-down(md) {
+            display: none;
+        }
+    }
+
+    &__type,
+    &__format {
+        min-width: 0;
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-3xl);
+
+        margin: 0 0 $cm-space-4;
+    }
+
+    &__annotation {
+        max-width: 56ch;
+        margin: 0 0 $cm-space-5;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-lg;
+        line-height: $cm-line-height-relaxed;
+    }
+
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $cm-space-2;
+        margin: 0 0 $cm-space-6;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__tag {
+        display: flex;
+        min-width: 0;
+    }
+
+    &__tag-link {
+        display: inline-flex;
+        min-height: $cm-space-6;
+        align-items: center;
+        padding: $cm-space-1 $cm-space-2;
+        border: $cm-border-width solid $cm-color-rule;
+        border-radius: $cm-radius-sm;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        @include cm-transition(color, border-color);
+
+        &:hover {
+            border-color: $cm-color-accent;
+            color: $cm-color-accent;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-4 $cm-space-6;
+    }
+
+    &__cta {
+        display: inline-flex;
+        min-height: $cm-control-height-xl;
+        align-items: center;
+        justify-content: center;
+        padding: $cm-space-2 $cm-space-6;
+        border: $cm-border-width solid $cm-color-accent;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-accent;
+        color: $cm-color-ink-inverse;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color, color);
+
+        &:hover {
+            border-color: $cm-color-accent-strong;
+            background-color: $cm-color-accent-strong;
+            color: $cm-color-ink-inverse;
+        }
+    }
+
+    &__secondary {
+        display: inline-flex;
+        min-height: $cm-space-6;
+        align-items: center;
+        gap: $cm-space-2;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent;
+            text-decoration: underline;
+        }
+    }
+
+    &__secondary-arrow {
+        display: inline-block;
+
+        @include cm-transition(transform);
+    }
+
+    &__secondary:hover &__secondary-arrow {
+        transform: translateX($cm-space-1);
+    }
+
+    &__speaker {
+        margin: $cm-space-6 0 0;
+        padding-top: $cm-space-4;
+        border-top: $cm-border-width solid $cm-color-rule;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+    }
+
+    &__speaker-label {
+        @include cm-meta;
+
+        margin-right: $cm-space-2;
+        color: $cm-color-ink-muted;
+    }
+
+    &__speaker-credentials {
+        color: $cm-color-ink-muted;
+    }
+
+    &__aside {
+        min-width: 0;
+        padding-top: $cm-space-8;
+
+        @include cm-up(lg) {
+            padding-top: 0;
+            padding-left: $cm-space-10;
+            border-left: $cm-border-width solid $cm-color-rule;
+        }
+    }
+
+    &__aside-head {
+        padding-bottom: $cm-space-3;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+    }
+
+    &__aside-title {
+        @include cm-meta;
+
+        margin: 0;
+        color: $cm-color-ink;
+    }
+
+    &__events {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__event {
+        border-bottom: $cm-border-width solid $cm-color-rule;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    &__event-link {
+        display: flex;
+        flex-direction: column;
+        gap: $cm-space-2;
+        padding-block: $cm-space-4;
+        color: $cm-color-ink;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent;
+        }
+    }
+
+    &__event-date {
+        @include cm-meta;
+
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: $cm-space-2;
+        color: $cm-color-accent;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__event-time {
+        color: $cm-color-ink-muted;
+        font-weight: $cm-font-weight-medium;
+        letter-spacing: $cm-letter-spacing-normal;
+    }
+
+    &__event-title {
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-lg;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+        color: $cm-color-ink;
+
+        @include cm-transition(color);
+    }
+
+    &__event-link:hover &__event-title {
+        color: $cm-color-accent;
+    }
+
+    &__event-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-2;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-snug;
+    }
+}

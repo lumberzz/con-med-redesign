@@ -1,0 +1,67 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-about-facts — key figures of the portal inside the overview
+// =============================================================================
+.cm-about-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: $cm-space-6 0 0;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+    border-bottom: $cm-border-width solid $cm-color-rule;
+
+    @include cm-up(md) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    &__item {
+        display: flex;
+        min-width: 0;
+        flex-direction: column-reverse;
+        gap: $cm-space-1;
+        padding: $cm-space-4 $cm-space-3 $cm-space-4 0;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+
+        &:nth-child(even) {
+            padding-left: $cm-space-4;
+            border-left: $cm-border-width solid $cm-color-rule;
+        }
+
+        &:nth-child(n + 3) {
+            border-bottom: 0;
+        }
+
+        @include cm-up(md) {
+            padding: $cm-space-4 $cm-space-3;
+            border-bottom: 0;
+
+            &:first-child {
+                padding-left: 0;
+            }
+
+            &:not(:first-child) {
+                border-left: $cm-border-width solid $cm-color-rule;
+            }
+        }
+    }
+
+    &__value {
+        margin: 0;
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-xl;
+        font-weight: $cm-font-weight-regular;
+        line-height: $cm-line-height-none;
+        letter-spacing: $cm-letter-spacing-tight;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__label {
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-snug;
+    }
+}

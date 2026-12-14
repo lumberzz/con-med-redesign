@@ -1,0 +1,88 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-partner-item — project or partner journal row on the tinted band
+// =============================================================================
+.cm-partner-item {
+    padding-block: $cm-space-4;
+    border-bottom: $cm-border-width solid $cm-color-rule-strong;
+    scroll-margin-top: $cm-space-6;
+
+    &:first-child {
+        padding-top: $cm-space-5;
+    }
+
+    &__title {
+        margin: 0 0 $cm-space-2;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-lg;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: anywhere;
+    }
+
+    &__link {
+        color: $cm-color-ink;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent-strong;
+            text-decoration: underline;
+        }
+    }
+
+    &__arrow {
+        display: inline-block;
+        margin-left: $cm-space-1;
+        color: $cm-color-ink-muted;
+        font-family: $cm-font-sans;
+        font-size: 0.8em;
+        font-weight: $cm-font-weight-regular;
+
+        @include cm-transition(transform, color);
+    }
+
+    &__link:hover &__arrow {
+        color: $cm-color-accent-strong;
+        transform: translate(2px, -2px);
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 $cm-space-2;
+        margin: 0 0 $cm-space-2;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__issn {
+        color: $cm-color-ink;
+    }
+
+    &__sep {
+        color: $cm-color-ink-muted;
+    }
+
+    &__text,
+    &__topic {
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-base;
+        line-height: $cm-line-height-base;
+    }
+
+    &__topic {
+        font-size: $cm-font-size-sm;
+    }
+}

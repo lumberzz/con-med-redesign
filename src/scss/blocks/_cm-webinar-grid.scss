@@ -1,0 +1,44 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-webinar-grid — responsive event card grid
+// =============================================================================
+.cm-webinar-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $cm-space-8 $cm-space-6;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include cm-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include cm-up(lg) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: $cm-space-10 $cm-space-8;
+    }
+
+    // Archive modifier: denser 4-column grid on wide desktops.
+    @include cm-up(xl) {
+        &--wide {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: $cm-space-10 $cm-space-6;
+        }
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__item {
+        display: flex;
+        min-width: 0;
+    }
+
+    &__item[hidden] {
+        display: none;
+    }
+}

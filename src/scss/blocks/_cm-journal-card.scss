@@ -1,0 +1,372 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-journal-card — journal cover, metadata and current issue contents
+// =============================================================================
+.cm-journal-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "cover"
+        "main"
+        "issue";
+    gap: $cm-space-5;
+    padding-block: $cm-space-8;
+    scroll-margin-top: $cm-space-6;
+
+    @include cm-up(md) {
+        grid-template-columns: 10rem minmax(0, 1fr);
+        grid-template-areas:
+            "cover main"
+            "issue issue";
+        align-items: start;
+        gap: $cm-space-6;
+        padding-block: $cm-space-10;
+    }
+
+    @include cm-up(lg) {
+        grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 1.15fr);
+        grid-template-areas: "cover main issue";
+        gap: $cm-space-8;
+    }
+
+    // -------------------------------------------------------------------------
+    // Typographic cover (3:4, same language as the home strip)
+    // -------------------------------------------------------------------------
+    &__cover {
+        display: flex;
+        width: 10.5rem;
+        max-width: 100%;
+        aspect-ratio: 3 / 4;
+        grid-area: cover;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: $cm-space-4;
+        overflow: hidden;
+        border-radius: $cm-radius-sm;
+        box-shadow: $cm-shadow-cover;
+        color: $cm-color-ink-inverse;
+
+        @include cm-up(md) {
+            width: 100%;
+        }
+
+        &--burgundy {
+            background-color: $cm-color-cover-burgundy;
+        }
+
+        &--forest {
+            background-color: $cm-color-cover-forest;
+        }
+
+        &--sand {
+            background-color: $cm-color-cover-sand;
+            color: $cm-color-ink;
+        }
+
+        &--navy {
+            background-color: $cm-color-cover-navy;
+        }
+
+        &--slate {
+            background-color: $cm-color-cover-slate;
+        }
+
+        &--teal {
+            background-color: $cm-color-cover-teal;
+        }
+
+        &--plum {
+            background-color: $cm-color-cover-plum;
+        }
+    }
+
+    &__cover-brand {
+        padding-bottom: $cm-space-3;
+        border-bottom: $cm-border-width solid currentColor;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-3xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wider;
+        opacity: 0.8;
+
+        @include cm-up(lg) {
+            font-size: $cm-font-size-2xs;
+        }
+    }
+
+    &__cover-title {
+        display: flex;
+        flex-direction: column;
+        gap: $cm-space-1;
+        font-family: $cm-font-serif;
+        font-size: clamp(1rem, 0.45vw + 0.82rem, 1.25rem);
+        font-weight: $cm-font-weight-regular;
+        line-height: 1.12;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: anywhere;
+    }
+
+    &__cover-footer {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: $cm-space-2;
+        padding-top: $cm-space-3;
+        border-top: $cm-border-width solid currentColor;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+    }
+
+    // -------------------------------------------------------------------------
+    // Main column: identifier, title, description, actions
+    // -------------------------------------------------------------------------
+    &__main {
+        min-width: 0;
+        grid-area: main;
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-1 $cm-space-2;
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__issn {
+        color: $cm-color-ink;
+    }
+
+    &__meta-sep {
+        color: $cm-color-rule-strong;
+
+        // Wrapped metadata lines on narrow screens should not end with a
+        // dangling separator dot.
+        @include cm-down(sm) {
+            display: none;
+        }
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-xl);
+
+        margin: 0 0 $cm-space-3;
+        overflow-wrap: anywhere;
+    }
+
+    &__description {
+        max-width: 56ch;
+        margin: 0 0 $cm-space-4;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-md;
+        line-height: $cm-line-height-base;
+    }
+
+    &__indexing {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: $cm-space-1 $cm-space-2;
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-snug;
+    }
+
+    &__indexing-label {
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-3 $cm-space-5;
+        margin-top: $cm-space-5;
+    }
+
+    &__button {
+        display: inline-flex;
+        min-height: $cm-control-height-lg;
+        align-items: center;
+        justify-content: center;
+        gap: $cm-space-1-5;
+        padding: $cm-space-2 $cm-space-5;
+        border: $cm-border-width solid $cm-color-accent;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-accent;
+        color: $cm-color-ink-inverse;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color, color);
+
+        &:hover {
+            border-color: $cm-color-accent-strong;
+            background-color: $cm-color-accent-strong;
+            color: $cm-color-ink-inverse;
+        }
+    }
+
+    &__button-arrow {
+        display: inline-block;
+
+        @include cm-transition(transform);
+    }
+
+    &__button:hover &__button-arrow {
+        transform: translateX($cm-space-1);
+    }
+
+    &__site-link {
+        display: inline-flex;
+        min-height: $cm-control-height-lg;
+        align-items: center;
+        gap: $cm-space-1-5;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent;
+            text-decoration: underline;
+        }
+    }
+
+    &__site-arrow {
+        display: inline-block;
+        color: $cm-color-ink-muted;
+
+        @include cm-transition(transform, color);
+    }
+
+    &__site-link:hover &__site-arrow {
+        color: $cm-color-accent;
+        transform: translate(2px, -2px);
+    }
+
+    // -------------------------------------------------------------------------
+    // Current issue contents
+    // -------------------------------------------------------------------------
+    &__issue {
+        min-width: 0;
+        grid-area: issue;
+        padding: $cm-space-4 $cm-space-4 $cm-space-5;
+        border-top: $cm-border-width-strong solid $cm-color-ink;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-surface-muted;
+    }
+
+    &__issue-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: $cm-space-1 $cm-space-3;
+        margin-bottom: $cm-space-1;
+        padding-bottom: $cm-space-3;
+        border-bottom: $cm-border-width solid $cm-color-rule-strong;
+    }
+
+    &__issue-label {
+        margin: 0;
+        color: $cm-color-accent-strong;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wider;
+        text-transform: uppercase;
+    }
+
+    &__issue-meta {
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-snug;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__issue-sep {
+        color: $cm-color-ink-muted;
+    }
+
+    &__toc {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__toc-item {
+        padding-block: $cm-space-3;
+        border-bottom: $cm-border-width solid $cm-color-rule-strong;
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    &__toc-title {
+        margin: 0 0 $cm-space-1;
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-base;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: anywhere;
+    }
+
+    &__toc-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: $cm-space-1 $cm-space-3;
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-snug;
+    }
+
+    &__toc-authors {
+        min-width: 0;
+    }
+
+    &__toc-pages {
+        flex-shrink: 0;
+        font-weight: $cm-font-weight-semibold;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+}

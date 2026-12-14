@@ -1,0 +1,28 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-conferences — archive body: filters, result summary and panels
+// =============================================================================
+.cm-conferences {
+    padding-block: $cm-space-8 $cm-space-12;
+
+    @include cm-up(lg) {
+        padding-block: $cm-space-10 $cm-space-16;
+    }
+
+    &__status {
+        margin: 0 0 $cm-space-6;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__panel[hidden] {
+        display: none;
+    }
+}

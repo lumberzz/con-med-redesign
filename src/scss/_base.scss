@@ -1,0 +1,159 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// =============================================================================
+// Global base
+//
+// NOTE: this file never styles Bootstrap component classes (.btn, .card,
+// .navbar, .nav, .modal, .form-control). Only element-level typography and
+// standalone `.cm-` blocks live here.
+// =============================================================================
+
+:root {
+    color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+
+    @media (prefers-reduced-motion: reduce) {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    margin: 0;
+    background-color: $cm-color-paper;
+    color: $cm-color-ink-secondary;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-base;
+    font-weight: $cm-font-weight-regular;
+    line-height: $cm-line-height-base;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+    margin-bottom: $cm-space-3;
+    color: $cm-color-ink;
+    font-family: $cm-font-serif;
+    font-weight: $cm-font-weight-regular;
+    line-height: $cm-line-height-snug;
+    letter-spacing: $cm-letter-spacing-tight;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: $cm-color-link;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+
+    @include cm-transition(color);
+
+    &:hover {
+        color: $cm-color-link-hover;
+    }
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: $cm-space-4;
+}
+
+img,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background-color: $cm-color-accent-soft;
+    color: $cm-color-accent-strong;
+}
+
+:focus-visible {
+    @include cm-focus-ring;
+}
+
+// =============================================================================
+// Layout block
+// =============================================================================
+.cm-container {
+    @include cm-container;
+}
+
+// Applied by native JS while an off-canvas panel or the auth dialog is open.
+.cm-page--locked {
+    overflow: hidden;
+}
+
+// =============================================================================
+// Accessibility
+// =============================================================================
+.cm-visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+.cm-skip-link {
+    position: fixed;
+    top: $cm-space-2;
+    left: $cm-space-2;
+    z-index: $cm-z-index-modal;
+    padding: $cm-space-3 $cm-space-4;
+    background-color: $cm-color-ink;
+    color: $cm-color-ink-inverse;
+    font-size: $cm-font-size-sm;
+    font-weight: $cm-font-weight-medium;
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform $cm-transition-fast;
+
+    &:focus {
+        color: $cm-color-ink-inverse;
+        transform: translateY(0);
+    }
+}
+
+// =============================================================================
+// Hairline rule
+// =============================================================================
+.cm-rule {
+    margin: 0;
+    border: 0;
+    border-top: $cm-border-width solid $cm-color-rule;
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

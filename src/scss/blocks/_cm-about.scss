@@ -1,0 +1,41 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-about — two-column reading layout of the About page
+// =============================================================================
+.cm-about {
+    &__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: $cm-space-8;
+        padding-block: $cm-space-8 $cm-space-12;
+
+        @include cm-up(lg) {
+            grid-template-columns: 14rem minmax(0, $cm-reading-measure);
+            align-items: start;
+            gap: $cm-space-12;
+            padding-block: $cm-space-12 $cm-space-20;
+        }
+
+        @include cm-up(xl) {
+            grid-template-columns: 15rem minmax(0, $cm-reading-measure);
+            gap: $cm-space-16;
+        }
+    }
+
+    &__aside {
+        min-width: 0;
+
+        @include cm-up(lg) {
+            position: sticky;
+            top: $cm-space-8;
+        }
+    }
+
+    &__content {
+        width: 100%;
+        min-width: 0;
+        max-width: $cm-reading-measure;
+    }
+}

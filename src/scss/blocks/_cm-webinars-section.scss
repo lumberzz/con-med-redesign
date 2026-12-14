@@ -1,0 +1,71 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-webinars-section — home events section with status tabs
+// =============================================================================
+.cm-webinars-section {
+    padding-block: $cm-space-10;
+    border-bottom: $cm-border-width solid $cm-color-rule;
+
+    @include cm-up(lg) {
+        padding-block: $cm-space-16;
+    }
+
+    &__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $cm-space-6;
+        margin-bottom: $cm-space-8;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+    }
+
+    &__tab {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: baseline;
+        gap: $cm-space-2;
+        margin-bottom: -$cm-border-width;
+        padding: $cm-space-3 0;
+        border: 0;
+        border-bottom: $cm-border-width-strong solid transparent;
+        background: none;
+        color: $cm-color-ink-muted;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(color, border-color);
+
+        &:hover {
+            color: $cm-color-ink;
+        }
+
+        &[aria-selected="true"] {
+            border-bottom-color: $cm-color-accent;
+            color: $cm-color-ink;
+        }
+    }
+
+    &__tab-count {
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-regular;
+        letter-spacing: $cm-letter-spacing-normal;
+        font-variant-numeric: tabular-nums;
+
+        @include cm-transition(color);
+    }
+
+    &__tab[aria-selected="true"] &__tab-count {
+        color: $cm-color-accent;
+    }
+
+    &__panel[hidden] {
+        display: none;
+    }
+}

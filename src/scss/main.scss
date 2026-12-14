@@ -1,0 +1,48 @@
+// =============================================================================
+// CON-MED.RU — main stylesheet entry point.
+//
+// Import order matters:
+//   1. base   — reset, element typography, standalone global blocks
+//   2. blocks — one partial per BEM block
+//
+// Bootstrap is loaded separately (precompiled, CDN) before this file and is
+// never re-declared or overridden here.
+// =============================================================================
+
+@use "base";
+@use "blocks/cm-badge";
+@use "blocks/cm-section-head";
+@use "blocks/cm-header";
+@use "blocks/cm-nav";
+@use "blocks/cm-mega";
+@use "blocks/cm-search";
+@use "blocks/cm-auth-modal";
+@use "blocks/cm-hero";
+@use "blocks/cm-webinars-section";
+@use "blocks/cm-webinar-grid";
+@use "blocks/cm-webinar-card";
+@use "blocks/cm-journals-strip";
+@use "blocks/cm-journal-tile";
+@use "blocks/cm-news-section";
+@use "blocks/cm-news-list";
+@use "blocks/cm-news-item";
+@use "blocks/cm-page-head";
+@use "blocks/cm-filter-bar";
+@use "blocks/cm-conferences";
+@use "blocks/cm-empty-state";
+@use "blocks/cm-library-stats";
+@use "blocks/cm-journals-catalog";
+@use "blocks/cm-journal-card";
+@use "blocks/cm-partners-section";
+@use "blocks/cm-partner-item";
+@use "blocks/cm-spec-directory";
+@use "blocks/cm-about";
+@use "blocks/cm-about-nav";
+@use "blocks/cm-about-section";
+@use "blocks/cm-about-facts";
+@use "blocks/cm-about-pillars";
+@use "blocks/cm-about-list";
+@use "blocks/cm-about-requisites";
+@use "blocks/cm-about-contacts";
+@use "blocks/cm-contact-form";
+@use "blocks/cm-footer";

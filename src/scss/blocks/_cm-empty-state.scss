@@ -1,0 +1,84 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-empty-state — shown when filters match no events in the active tab
+// =============================================================================
+.cm-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: $cm-space-12 $cm-space-4;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+    text-align: center;
+
+    @include cm-up(lg) {
+        padding: $cm-space-16 $cm-space-8;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: $cm-space-2;
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-accent;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wider;
+        text-transform: uppercase;
+
+        &::before {
+            width: $cm-space-6;
+            height: $cm-border-width;
+            background-color: $cm-color-accent;
+            content: "";
+        }
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-xl);
+
+        margin: 0 0 $cm-space-3;
+    }
+
+    &__text {
+        max-width: 52ch;
+        margin: 0 0 $cm-space-6;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-base;
+        line-height: $cm-line-height-relaxed;
+    }
+
+    &__button {
+        display: inline-flex;
+        min-height: $cm-control-height-lg;
+        align-items: center;
+        justify-content: center;
+        padding: $cm-space-2 $cm-space-6;
+        border: $cm-border-width solid $cm-color-accent;
+        border-radius: $cm-radius-sm;
+        background-color: $cm-color-accent;
+        color: $cm-color-ink-inverse;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        @include cm-transition(background-color, border-color, color);
+
+        &:hover {
+            border-color: $cm-color-accent-strong;
+            background-color: $cm-color-accent-strong;
+            color: $cm-color-ink-inverse;
+        }
+    }
+}

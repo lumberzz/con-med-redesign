@@ -1,0 +1,108 @@
+@use "sass:list";
+@use "sass:map";
+@use "variables" as *;
+
+// =============================================================================
+// Responsive breakpoints
+// =============================================================================
+@mixin cm-up($breakpoint) {
+    @if not map.has-key($cm-breakpoints, $breakpoint) {
+        @error "Unknown breakpoint `#{$breakpoint}`. Available: #{map.keys($cm-breakpoints)}.";
+    }
+
+    @media (min-width: map.get($cm-breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+@mixin cm-down($breakpoint) {
+    @if not map.has-key($cm-breakpoints, $breakpoint) {
+        @error "Unknown breakpoint `#{$breakpoint}`. Available: #{map.keys($cm-breakpoints)}.";
+    }
+
+    @media (max-width: (map.get($cm-breakpoints, $breakpoint) - 0.02rem)) {
+        @content;
+    }
+}
+
+// =============================================================================
+// Layout
+// =============================================================================
+@mixin cm-container {
+    width: 100%;
+    max-width: $cm-container-max-width;
+    margin-inline: auto;
+    padding-inline: $cm-container-padding;
+
+    @include cm-up(md) {
+        padding-inline: $cm-container-padding-md;
+    }
+
+    @include cm-up(lg) {
+        padding-inline: $cm-container-padding-lg;
+    }
+}
+
+// =============================================================================
+// Typography
+// =============================================================================
+// Display face: regular weight, 1.375 line-height — measured 42/58 on the
+// Lancet hero. Weight stays 400 unless a block explicitly overrides it.
+@mixin cm-serif($size: null, $weight: $cm-font-weight-regular) {
+    font-family: $cm-font-serif;
+    font-weight: $weight;
+    line-height: $cm-line-height-snug;
+    letter-spacing: $cm-letter-spacing-tight;
+
+    @if $size {
+        font-size: $size;
+    }
+}
+
+// Long-form editorial copy: 16/24, #333 — measured on article cards.
+@mixin cm-reading {
+    color: $cm-color-ink-secondary;
+    font-size: $cm-font-size-base;
+    line-height: $cm-line-height-relaxed;
+}
+
+// Small uppercase label: 12px/600, 0.04em tracking.
+@mixin cm-meta {
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-xs;
+    font-weight: $cm-font-weight-semibold;
+    line-height: $cm-line-height-tight;
+    letter-spacing: $cm-letter-spacing-wide;
+    text-transform: uppercase;
+}
+
+// 1px rule on any side, in the measured hairline colour.
+@mixin cm-hairline($side: top, $color: $cm-color-rule, $width: $cm-border-width) {
+    border-#{$side}: $width solid $color;
+}
+
+// =============================================================================
+// Interaction
+// =============================================================================
+@mixin cm-focus-ring {
+    outline: 2px solid $cm-color-focus;
+    outline-offset: 2px;
+}
+
+@mixin cm-transition($properties...) {
+    @if list.length($properties) == 0 {
+        $properties: color;
+    }
+
+    transition-property: $properties;
+    transition-duration: $cm-duration-fast;
+    transition-timing-function: $cm-easing;
+}
+
+@mixin cm-truncate($lines: 3) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    line-clamp: $lines;
+    overflow: hidden;
+}

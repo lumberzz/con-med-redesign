@@ -1,0 +1,85 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-library-stats — summary figures in the MED-LIBRARY page head
+// =============================================================================
+.cm-library-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: $cm-space-6 0 0;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+    border-bottom: $cm-border-width solid $cm-color-rule;
+
+    @include cm-up(lg) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    &__item {
+        display: flex;
+        min-width: 0;
+        flex-direction: column-reverse;
+        gap: $cm-space-1;
+        padding: $cm-space-4 $cm-space-3 $cm-space-4 0;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+
+        &:nth-child(even) {
+            padding-left: $cm-space-4;
+            border-left: $cm-border-width solid $cm-color-rule;
+        }
+
+        &:nth-child(n + 3) {
+            border-bottom: 0;
+        }
+
+        @include cm-up(lg) {
+            padding: $cm-space-5;
+            border-bottom: 0;
+
+            &:first-child {
+                padding-left: 0;
+            }
+
+            &:not(:first-child) {
+                border-left: $cm-border-width solid $cm-color-rule;
+            }
+        }
+    }
+
+    &__value {
+        margin: 0;
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-2xl;
+        font-weight: $cm-font-weight-regular;
+        line-height: $cm-line-height-none;
+        letter-spacing: $cm-letter-spacing-tight;
+        font-variant-numeric: tabular-nums;
+
+        &--access {
+            display: inline-flex;
+            align-items: center;
+            gap: $cm-space-2;
+            color: $cm-color-nmo;
+            font-family: $cm-font-sans;
+            font-size: $cm-font-size-base;
+            font-weight: $cm-font-weight-semibold;
+            line-height: $cm-line-height-snug;
+            letter-spacing: $cm-letter-spacing-normal;
+        }
+    }
+
+    &__access-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    &__label {
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-snug;
+    }
+}

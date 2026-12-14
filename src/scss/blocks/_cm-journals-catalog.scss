@@ -1,0 +1,29 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-journals-catalog — own journals of the publishing house
+// =============================================================================
+.cm-journals-catalog {
+    padding-block: $cm-space-10 $cm-space-6;
+
+    @include cm-up(lg) {
+        padding-block: $cm-space-16 $cm-space-8;
+    }
+
+    &__list {
+        margin: 0;
+        padding: 0;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+        list-style: none;
+    }
+
+    &__item {
+        border-top: $cm-border-width solid $cm-color-rule;
+        scroll-margin-top: $cm-space-6;
+
+        &:first-child {
+            border-top: $cm-border-width-strong solid $cm-color-ink;
+        }
+    }
+}

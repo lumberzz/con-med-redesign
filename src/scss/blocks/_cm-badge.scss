@@ -1,0 +1,27 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-badge — compact functional markers (НМО accreditation, etc.)
+// =============================================================================
+.cm-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $cm-space-1 $cm-space-2;
+    border: $cm-border-width solid transparent;
+    border-radius: $cm-radius-sm;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-2xs;
+    font-weight: $cm-font-weight-semibold;
+    line-height: $cm-line-height-none;
+    letter-spacing: $cm-letter-spacing-wide;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &--nmo {
+        border-color: $cm-color-nmo;
+        background-color: $cm-color-nmo-soft;
+        color: $cm-color-nmo;
+    }
+}

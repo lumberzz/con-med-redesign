@@ -1,0 +1,121 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-spec-directory — alphabetical index of medical specializations
+// =============================================================================
+.cm-spec-directory {
+    padding-block: $cm-space-10 $cm-space-12;
+    scroll-margin-top: $cm-space-4;
+
+    @include cm-up(lg) {
+        padding-block: $cm-space-16;
+    }
+
+    &__note {
+        margin: -$cm-space-2 0 $cm-space-6;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+    }
+
+    &__note-sep {
+        color: $cm-color-rule-strong;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        @include cm-up(sm) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: $cm-space-6;
+        }
+
+        @include cm-up(lg) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: $cm-space-8;
+        }
+    }
+
+    &__item {
+        min-width: 0;
+        border-top: $cm-border-width solid $cm-color-rule;
+        scroll-margin-top: $cm-space-6;
+    }
+
+    &__link {
+        display: flex;
+        min-height: $cm-control-height-lg;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: $cm-space-1 $cm-space-3;
+        padding: $cm-space-3 0;
+        color: $cm-color-ink;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent;
+        }
+    }
+
+    &__name {
+        min-width: 0;
+        flex: 1 1 auto;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-base;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: break-word;
+    }
+
+    // Count + arrow stay together; on very narrow screens they wrap below
+    // the name instead of breaking a long word like «Оториноларингология».
+    &__aside {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: baseline;
+        gap: $cm-space-2;
+        margin-left: auto;
+    }
+
+    &__count {
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    &__unit {
+        color: $cm-color-ink-muted;
+        font-weight: $cm-font-weight-regular;
+    }
+
+    &__arrow {
+        flex-shrink: 0;
+        color: $cm-color-accent;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: 1;
+
+        @include cm-transition(transform, color);
+    }
+
+    &__link:hover &__arrow {
+        color: $cm-color-accent-strong;
+        transform: translateX($cm-space-1);
+    }
+}

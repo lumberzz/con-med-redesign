@@ -1,0 +1,118 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-about-nav — page table of contents (sticky sidebar at ≥ 992px)
+// =============================================================================
+.cm-about-nav {
+    padding: $cm-space-4;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+    background-color: $cm-color-surface-muted;
+
+    @include cm-up(lg) {
+        padding: 0;
+        border-top: 0;
+        background-color: transparent;
+    }
+
+    &__title {
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-2xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wider;
+        text-transform: uppercase;
+
+        @include cm-up(lg) {
+            padding-bottom: $cm-space-3;
+            border-bottom: $cm-border-width-strong solid $cm-color-ink;
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 $cm-space-4;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        @include cm-up(lg) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0;
+        }
+    }
+
+    &__item {
+        min-width: 0;
+        border-top: $cm-border-width solid $cm-color-rule;
+
+        @include cm-up(lg) {
+            &:first-child {
+                border-top: 0;
+            }
+        }
+    }
+
+    &__link {
+        display: flex;
+        min-height: $cm-control-height-sm;
+        align-items: center;
+        padding: $cm-space-2 0 $cm-space-2 $cm-space-3;
+        border-left: $cm-border-width-strong solid transparent;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-medium;
+        line-height: $cm-line-height-snug;
+        text-decoration: none;
+
+        @include cm-transition(color, border-color);
+
+        &:hover {
+            border-left-color: $cm-color-rule-strong;
+            color: $cm-color-accent;
+        }
+
+        &[aria-current="location"] {
+            border-left-color: $cm-color-accent;
+            color: $cm-color-ink;
+            font-weight: $cm-font-weight-semibold;
+        }
+    }
+
+    &__support {
+        margin-top: $cm-space-4;
+        padding-top: $cm-space-3;
+        border-top: $cm-border-width solid $cm-color-rule-strong;
+
+        @include cm-up(lg) {
+            margin-top: $cm-space-5;
+        }
+    }
+
+    &__support-label {
+        @include cm-meta;
+
+        margin: 0 0 $cm-space-1;
+        color: $cm-color-ink-muted;
+    }
+
+    &__support-link {
+        display: inline-flex;
+        min-height: $cm-space-6;
+        align-items: center;
+        color: $cm-color-ink;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent;
+            text-decoration: underline;
+        }
+    }
+}

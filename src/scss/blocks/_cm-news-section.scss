@@ -1,0 +1,13 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-news-section — editorial news feed on the Home page
+// =============================================================================
+.cm-news-section {
+    padding-block: $cm-space-10;
+
+    @include cm-up(lg) {
+        padding-block: $cm-space-16;
+    }
+}

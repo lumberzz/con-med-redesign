@@ -1,0 +1,120 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-about-section — editorial chapter of the About page
+// =============================================================================
+.cm-about-section {
+    padding-block: $cm-space-8 $cm-space-10;
+    border-top: $cm-border-width solid $cm-color-rule;
+    scroll-margin-top: $cm-space-6;
+
+    &:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    @include cm-up(lg) {
+        padding-block: $cm-space-10 $cm-space-12;
+
+        &:first-child {
+            padding-top: 0;
+        }
+    }
+
+    &__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: $cm-space-2;
+        margin: 0 0 $cm-space-3;
+        color: $cm-color-accent;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-tight;
+        letter-spacing: $cm-letter-spacing-wider;
+        text-transform: uppercase;
+
+        &::before {
+            width: $cm-space-6;
+            height: $cm-border-width;
+            background-color: $cm-color-accent;
+            content: "";
+        }
+    }
+
+    &__title {
+        @include cm-serif($cm-font-size-2xl);
+
+        margin: 0 0 $cm-space-4;
+        overflow-wrap: anywhere;
+    }
+
+    &__subtitle {
+        margin: $cm-space-8 0 0;
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-xl;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+    }
+
+    &__lead {
+        margin: 0 0 $cm-space-4;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-lg;
+        line-height: $cm-line-height-relaxed;
+    }
+
+    &__text {
+        margin: 0 0 $cm-space-4;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-base;
+        line-height: $cm-line-height-relaxed;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__note {
+        margin: $cm-space-4 0 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-sm;
+        line-height: $cm-line-height-base;
+    }
+
+    &__link-row {
+        margin: $cm-space-6 0 0;
+    }
+
+    &__link {
+        display: inline-flex;
+        min-height: $cm-space-6;
+        align-items: center;
+        gap: $cm-space-2;
+        color: $cm-color-accent;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent-strong;
+            text-decoration: underline;
+        }
+    }
+
+    &__link-arrow {
+        display: inline-block;
+
+        @include cm-transition(transform);
+    }
+
+    &__link:hover &__link-arrow {
+        transform: translate(2px, -2px);
+    }
+}

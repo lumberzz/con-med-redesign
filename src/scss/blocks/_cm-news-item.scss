@@ -1,0 +1,61 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-news-item — date, category and headline of a news entry
+// =============================================================================
+.cm-news-item {
+    display: flex;
+    flex-direction: column;
+    gap: $cm-space-2;
+    padding-block: $cm-space-5;
+    border-top: $cm-border-width solid $cm-color-rule;
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $cm-space-1 $cm-space-2;
+        margin: 0;
+        color: $cm-color-ink-muted;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-tight;
+    }
+
+    &__date {
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__sep {
+        color: $cm-color-rule-strong;
+    }
+
+    &__category {
+        color: $cm-color-accent;
+        font-weight: $cm-font-weight-semibold;
+        letter-spacing: $cm-letter-spacing-wide;
+        text-transform: uppercase;
+    }
+
+    &__title {
+        margin: 0;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-lg;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: anywhere;
+    }
+
+    &__link {
+        color: $cm-color-ink;
+        text-decoration: none;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent;
+            text-decoration: underline;
+        }
+    }
+}

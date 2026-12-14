@@ -1,0 +1,124 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-search — header field and expandable panel
+// =============================================================================
+.cm-search {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+}
+
+.cm-search__input {
+    width: $cm-search-width;
+    height: $cm-control-height-sm;
+    padding: 0 $cm-space-3;
+    border: $cm-border-width solid $cm-color-rule-strong;
+    border-right: 0;
+    border-radius: $cm-radius-sm 0 0 $cm-radius-sm;
+    background-color: $cm-color-surface;
+    color: $cm-color-ink;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-sm;
+
+    &::placeholder {
+        color: $cm-color-ink-muted;
+        opacity: 1;
+    }
+
+    &:focus {
+        outline: 0;
+    }
+
+    &:focus-visible {
+        outline: $cm-border-width-strong solid $cm-color-focus;
+        outline-offset: -2px;
+    }
+}
+
+.cm-search__submit {
+    display: inline-flex;
+    width: $cm-control-height-md;
+    height: $cm-control-height-sm;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: $cm-border-width solid $cm-color-rule-strong;
+    border-radius: 0 $cm-radius-sm $cm-radius-sm 0;
+    background-color: $cm-color-surface-muted;
+    color: $cm-color-ink;
+    cursor: pointer;
+
+    @include cm-transition(color, background-color, border-color);
+
+    &:hover {
+        border-color: $cm-color-accent;
+        background-color: $cm-color-accent;
+        color: $cm-color-ink-inverse;
+    }
+
+    &--text {
+        width: auto;
+        padding: 0 $cm-space-4;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-sm;
+        font-weight: $cm-font-weight-semibold;
+    }
+}
+
+// Inline field: desktop only, from 1200px.
+.cm-search--header {
+    display: none;
+
+    @include cm-up(xl) {
+        display: flex;
+    }
+}
+
+// Expandable panel below the main row.
+.cm-search-panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: $cm-z-index-panel-secondary;
+    padding-block: $cm-space-4;
+    border-top: $cm-border-width solid $cm-color-rule;
+    border-bottom: $cm-border-width solid $cm-color-rule-strong;
+    background-color: $cm-color-surface;
+    box-shadow: $cm-shadow-dropdown;
+    animation: cm-search-in 160ms ease;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.cm-search--panel {
+    width: 100%;
+
+    .cm-search__input {
+        width: auto;
+        height: $cm-control-height-lg;
+        flex: 1;
+        font-size: $cm-font-size-base;
+    }
+
+    .cm-search__submit {
+        height: $cm-control-height-lg;
+    }
+}
+
+@keyframes cm-search-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

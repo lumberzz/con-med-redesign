@@ -1,0 +1,70 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-about-list — numbered rules, agreements and privacy provisions
+// =============================================================================
+.cm-about-list {
+    margin: $cm-space-6 0 0;
+    padding: 0;
+    border-top: $cm-border-width-strong solid $cm-color-ink;
+    list-style: none;
+
+    &__item {
+        display: grid;
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        gap: $cm-space-3;
+        padding-block: $cm-space-4;
+        border-bottom: $cm-border-width solid $cm-color-rule;
+    }
+
+    &__index {
+        padding-top: $cm-space-1;
+        color: $cm-color-accent;
+        font-family: $cm-font-sans;
+        font-size: $cm-font-size-xs;
+        font-weight: $cm-font-weight-semibold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-wide;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__body {
+        min-width: 0;
+    }
+
+    &__title {
+        margin: 0 0 $cm-space-1;
+        color: $cm-color-ink;
+        font-family: $cm-font-serif;
+        font-size: $cm-font-size-lg;
+        font-weight: $cm-font-weight-bold;
+        line-height: $cm-line-height-snug;
+        letter-spacing: $cm-letter-spacing-tight;
+        overflow-wrap: anywhere;
+    }
+
+    &__text {
+        margin: 0;
+        color: $cm-color-ink-secondary;
+        font-size: $cm-font-size-base;
+        line-height: $cm-line-height-relaxed;
+    }
+
+    // Inline link inside a paragraph: padding enlarges the tap target to
+    // 24px+ without changing the visual rhythm (offset by a negative margin).
+    &__link {
+        display: inline-block;
+        margin-block: -$cm-space-1;
+        padding-block: $cm-space-1;
+        color: $cm-color-accent;
+        font-weight: $cm-font-weight-semibold;
+        text-decoration: underline;
+
+        @include cm-transition(color);
+
+        &:hover {
+            color: $cm-color-accent-strong;
+        }
+    }
+}

@@ -1,0 +1,281 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-auth-modal — doctor login / registration dialog
+// =============================================================================
+.cm-auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: $cm-z-index-modal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $cm-space-4;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.cm-auth-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: $cm-color-scrim-strong;
+}
+
+.cm-auth-modal__dialog {
+    position: relative;
+    width: min(100%, $cm-modal-width);
+    max-height: calc(100dvh - #{$cm-space-8});
+    padding: $cm-space-6;
+    overflow-y: auto;
+    border-top: $cm-border-width-strong solid $cm-color-accent;
+    background-color: $cm-color-surface;
+    box-shadow: $cm-shadow-modal;
+    animation: cm-auth-in 180ms ease;
+
+    @include cm-up(sm) {
+        padding: $cm-space-8;
+    }
+}
+
+.cm-auth-modal__close {
+    position: absolute;
+    top: $cm-space-2;
+    right: $cm-space-2;
+    display: inline-flex;
+    width: $cm-control-height-md;
+    height: $cm-control-height-md;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $cm-color-ink;
+    cursor: pointer;
+
+    @include cm-transition(color);
+
+    &:hover {
+        color: $cm-color-accent;
+    }
+}
+
+.cm-auth-modal__eyebrow {
+    @include cm-meta;
+
+    margin: 0 0 $cm-space-2;
+    padding-right: $cm-space-10;
+    color: $cm-color-accent;
+}
+
+.cm-auth-modal__title {
+    @include cm-serif($cm-font-size-xl);
+
+    margin: 0;
+    padding-right: $cm-space-10;
+}
+
+.cm-auth-modal__note {
+    margin: $cm-space-2 0 0;
+    color: $cm-color-ink-muted;
+    font-size: $cm-font-size-sm;
+    line-height: $cm-line-height-base;
+}
+
+.cm-auth-modal__tabs {
+    display: flex;
+    margin-top: $cm-space-6;
+    border-bottom: $cm-border-width solid $cm-color-rule;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.cm-auth-modal__tab {
+    flex: 1;
+    padding: $cm-space-3 $cm-space-2;
+    border: 0;
+    border-bottom: $cm-border-width-strong solid transparent;
+    background: none;
+    color: $cm-color-ink-muted;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-xs;
+    font-weight: $cm-font-weight-semibold;
+    letter-spacing: $cm-letter-spacing-wide;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    @include cm-transition(color, border-color);
+
+    &:hover {
+        color: $cm-color-ink;
+    }
+
+    &[aria-selected="true"] {
+        border-bottom-color: $cm-color-accent;
+        color: $cm-color-ink;
+    }
+}
+
+.cm-auth-modal__panel {
+    margin-top: $cm-space-5;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Form
+// -----------------------------------------------------------------------------
+.cm-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: $cm-space-4;
+}
+
+.cm-auth-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: $cm-space-1-5;
+}
+
+.cm-auth-form__label {
+    color: $cm-color-ink;
+    font-size: $cm-font-size-xs;
+    font-weight: $cm-font-weight-semibold;
+    letter-spacing: $cm-letter-spacing-wide;
+    text-transform: uppercase;
+}
+
+.cm-auth-form__input {
+    width: 100%;
+    height: $cm-control-height-lg;
+    padding: 0 $cm-space-3;
+    border: $cm-border-width solid $cm-color-rule-strong;
+    border-radius: $cm-radius-sm;
+    background-color: $cm-color-surface;
+    color: $cm-color-ink;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-md;
+
+    &:focus {
+        border-color: $cm-color-accent;
+        outline: $cm-border-width-strong solid $cm-color-accent;
+        outline-offset: -2px;
+    }
+
+    &:user-invalid {
+        border-color: $cm-color-accent;
+    }
+}
+
+.cm-auth-form__hint {
+    color: $cm-color-ink-muted;
+    font-size: $cm-font-size-xs;
+}
+
+.cm-auth-form__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $cm-space-2;
+}
+
+.cm-auth-form__check {
+    display: flex;
+    align-items: flex-start;
+    gap: $cm-space-2;
+    color: $cm-color-ink-secondary;
+    font-size: $cm-font-size-sm;
+    line-height: $cm-line-height-base;
+    cursor: pointer;
+
+    input {
+        width: $cm-icon-size-sm;
+        height: $cm-icon-size-sm;
+        flex-shrink: 0;
+        margin-top: 2px;
+        accent-color: $cm-color-accent;
+        cursor: pointer;
+    }
+
+    &--consent {
+        padding: $cm-space-3;
+        border: $cm-border-width solid $cm-color-rule;
+        background-color: $cm-color-surface-muted;
+        font-size: $cm-font-size-xs;
+        line-height: $cm-line-height-relaxed;
+    }
+}
+
+.cm-auth-form__link,
+.cm-auth-form__back {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $cm-color-link;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-sm;
+    cursor: pointer;
+
+    &:hover {
+        color: $cm-color-link-hover;
+        text-decoration: underline;
+    }
+}
+
+.cm-auth-form__back {
+    margin-top: $cm-space-4;
+}
+
+.cm-auth-form__submit {
+    width: 100%;
+    min-height: $cm-control-height-xl;
+    padding: $cm-space-3 $cm-space-4;
+    border: 0;
+    border-radius: $cm-radius-sm;
+    background-color: $cm-color-accent;
+    color: $cm-color-ink-inverse;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-md;
+    font-weight: $cm-font-weight-semibold;
+    cursor: pointer;
+
+    @include cm-transition(background-color);
+
+    &:hover {
+        background-color: $cm-color-accent-strong;
+    }
+}
+
+.cm-auth-form__intro {
+    margin: 0;
+    color: $cm-color-ink-secondary;
+    font-size: $cm-font-size-sm;
+    line-height: $cm-line-height-relaxed;
+}
+
+.cm-auth-form__status {
+    min-height: 1.25rem;
+    margin: 0;
+    color: $cm-color-nmo;
+    font-size: $cm-font-size-sm;
+    line-height: $cm-line-height-base;
+}
+
+@keyframes cm-auth-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

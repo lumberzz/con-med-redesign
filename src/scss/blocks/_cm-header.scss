@@ -1,0 +1,263 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// =============================================================================
+// Block: cm-header — utility bar + main editorial row
+// =============================================================================
+.cm-header {
+    position: relative;
+    z-index: $cm-z-index-dropdown;
+    background-color: $cm-color-surface;
+    border-bottom: $cm-border-width solid $cm-color-rule;
+}
+
+.cm-header__utility {
+    background-color: $cm-color-surface-muted;
+    border-bottom: $cm-border-width solid $cm-color-rule;
+}
+
+.cm-header__utility-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $cm-space-1 $cm-space-4;
+    min-height: $cm-header-utility-height;
+    padding-block: $cm-space-1-5;
+
+    @include cm-up(sm) {
+        flex-wrap: nowrap;
+        padding-block: 0;
+    }
+}
+
+.cm-header__counter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 $cm-space-1;
+    margin: 0;
+    color: $cm-color-ink-secondary;
+    font-size: $cm-font-size-2xs;
+    line-height: $cm-line-height-compact;
+    font-variant-numeric: tabular-nums;
+
+    strong {
+        color: $cm-color-ink;
+        font-weight: $cm-font-weight-semibold;
+    }
+}
+
+.cm-header__counter-prefix {
+    display: inline;
+}
+
+.cm-header__auth {
+    display: flex;
+    align-items: center;
+    gap: $cm-space-2;
+    margin-left: auto;
+}
+
+.cm-header__auth-link {
+    padding: 2px 0;
+    border: 0;
+    border-bottom: $cm-border-width solid transparent;
+    background: none;
+    color: $cm-color-link;
+    font-family: $cm-font-sans;
+    font-size: $cm-font-size-2xs;
+    line-height: $cm-line-height-compact;
+    cursor: pointer;
+
+    @include cm-transition(color, border-color);
+
+    &:hover {
+        border-bottom-color: currentColor;
+        color: $cm-color-link-hover;
+    }
+
+    &--accent {
+        // Darker crimson: the 12px link sits on the #f5f5f5 utility bar,
+        // where the base accent falls just below AA contrast (4.38:1).
+        color: $cm-color-accent-strong;
+        font-weight: $cm-font-weight-semibold;
+
+        &:hover {
+            color: $cm-color-ink;
+        }
+    }
+
+    @include cm-up(sm) {
+        font-size: $cm-font-size-xs;
+    }
+}
+
+.cm-header__auth-divider {
+    width: $cm-border-width;
+    height: 12px;
+    background-color: $cm-color-rule-strong;
+}
+
+.cm-header__auth-full {
+    display: none;
+}
+
+.cm-header__auth-short {
+    display: inline;
+}
+
+@include cm-up(sm) {
+    .cm-header__auth-full {
+        display: inline;
+    }
+
+    .cm-header__auth-short {
+        display: none;
+    }
+}
+
+.cm-header__main {
+    position: relative;
+    background-color: $cm-color-surface;
+}
+
+.cm-header__inner {
+    display: flex;
+    align-items: center;
+    gap: $cm-space-4;
+    min-height: $cm-header-main-height;
+
+    @include cm-up(lg) {
+        gap: $cm-space-8;
+        min-height: $cm-header-main-height-lg;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Logo — typographic wordmark, no bitmap
+// -----------------------------------------------------------------------------
+.cm-logo {
+    display: inline-flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    color: $cm-color-ink;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.cm-logo__name {
+    font-family: $cm-font-serif;
+    font-size: $cm-logo-size;
+    font-weight: $cm-font-weight-bold;
+    letter-spacing: $cm-letter-spacing-tight;
+    white-space: nowrap;
+
+    @include cm-up(lg) {
+        font-size: $cm-logo-size-lg;
+    }
+}
+
+.cm-logo__accent {
+    color: $cm-color-accent;
+}
+
+.cm-logo__tagline {
+    margin-top: $cm-space-1;
+    color: $cm-color-ink-muted;
+    font-size: $cm-logo-tagline-size;
+    font-weight: $cm-font-weight-medium;
+    letter-spacing: $cm-letter-spacing-wider;
+    text-transform: uppercase;
+
+    @include cm-down(sm) {
+        display: none;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Tools — search, menu
+// -----------------------------------------------------------------------------
+.cm-header__tools {
+    display: flex;
+    align-items: center;
+    gap: $cm-space-1;
+    margin-left: auto;
+}
+
+.cm-header__tool {
+    display: inline-flex;
+    width: $cm-control-height-md;
+    height: $cm-control-height-md;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $cm-color-ink;
+    cursor: pointer;
+
+    @include cm-transition(color);
+
+    &:hover {
+        color: $cm-color-accent;
+    }
+
+    &:focus-visible {
+        @include cm-focus-ring;
+    }
+}
+
+.cm-header__search-toggle {
+    @include cm-up(xl) {
+        display: none;
+    }
+}
+
+.cm-header__menu-toggle {
+    @include cm-up(lg) {
+        display: none;
+    }
+}
+
+.cm-header__burger {
+    position: relative;
+    display: block;
+    width: $cm-burger-width;
+    height: $cm-burger-height;
+
+    span {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: $cm-burger-line;
+        background-color: currentColor;
+        transition: transform $cm-transition-fast, opacity $cm-transition-fast;
+    }
+
+    span:nth-child(1) {
+        top: 0;
+    }
+
+    span:nth-child(2) {
+        top: 6px;
+    }
+
+    span:nth-child(3) {
+        top: 12px;
+    }
+}
+
+.cm-header__menu-toggle[aria-expanded="true"] .cm-header__burger {
+    span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+        opacity: 0;
+    }
+
+    span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+}
